@@ -1,0 +1,36 @@
+@* Página de un componente: qué es, ejemplos, cuándo usarlo y cuándo no. *@
+<PageTitle>@Titulo · Diseño Maristas</PageTitle>
+
+<div class="mm-pagina">
+    <header class="mm-cabecera">
+        <RadzenBreadCrumb>
+            <RadzenBreadCrumbItem Path="./" Text="Inicio" />
+            <RadzenBreadCrumbItem Text="Componentes" />
+            <RadzenBreadCrumbItem Text="@Titulo" />
+        </RadzenBreadCrumb>
+        <a class="mm-ruta-movil" href="">‹ Inicio</a>
+        <h1>@Titulo</h1>
+        <p class="cat-entrada">@Entrada</p>
+    </header>
+
+    @ChildContent
+
+    <div class="cat-uso">
+        <section class="mm-panel cat-si">
+            <h2><RadzenIcon Icon="check_circle" aria-hidden="true" />Cuándo usarlo</h2>
+            <ul>@foreach (var x in Si) { <li>@x</li> }</ul>
+        </section>
+        <section class="mm-panel cat-no">
+            <h2><RadzenIcon Icon="cancel" aria-hidden="true" />Cuándo no</h2>
+            <ul>@foreach (var x in No) { <li>@x</li> }</ul>
+        </section>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Titulo { get; set; } = "";
+    [Parameter, EditorRequired] public string Entrada { get; set; } = "";
+    [Parameter, EditorRequired] public string[] Si { get; set; } = [];
+    [Parameter, EditorRequired] public string[] No { get; set; } = [];
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

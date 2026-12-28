@@ -1,0 +1,261 @@
+/* Tema Maristas para Radzen.Blazor 9.0.5.
+   Orden de carga: material-base.css (Radzen) → maristas-marca.css → este fichero.
+   Primero se redefinen variables --rz-*; al final, lo poco que el tema base deja fijo sin variable. */
+:root {
+    --rz-white: var(--mm-fondo);
+    --rz-base: var(--mm-linea);
+    --rz-base-50: #FBFCFE;
+    --rz-base-100: var(--mm-fondo-suave);
+    --rz-base-200: var(--mm-linea);
+    --rz-base-300: var(--mm-linea-fuerte);
+    --rz-base-400: var(--mm-gris);
+    --rz-base-500: var(--mm-borde-campo);
+    --rz-base-600: var(--mm-texto-secundario);
+    --rz-base-700: var(--mm-texto-secundario-fuerte);
+    --rz-base-800: var(--mm-texto);
+    --rz-base-900: var(--mm-titulo);
+    --rz-base-light: var(--mm-fondo-suave);
+    --rz-base-lighter: var(--mm-fondo);
+    --rz-base-dark: var(--mm-texto-secundario-fuerte);
+    --rz-base-darker: var(--mm-titulo);
+    --rz-on-base: var(--mm-titulo);
+    --rz-on-base-light: var(--mm-titulo);
+    --rz-on-base-lighter: var(--mm-titulo);
+
+    --rz-primary: var(--mm-azul);
+    --rz-primary-light: var(--mm-azul-claro);
+    --rz-primary-lighter: var(--mm-azul-suave);
+    --rz-primary-dark: #1A3170;
+    --rz-primary-darker: var(--mm-azul-oscuro);
+    --rz-on-primary-lighter: var(--mm-azul);
+
+    --rz-secondary: var(--mm-magenta);
+    --rz-secondary-light: var(--mm-magenta-claro);
+    --rz-secondary-lighter: var(--mm-rosa-suave);
+    --rz-secondary-dark: var(--mm-magenta-oscuro);
+    --rz-secondary-darker: #850C57;
+    --rz-on-secondary-lighter: var(--mm-magenta-oscuro);
+
+    --rz-success: var(--mm-exito);
+    --rz-success-light: #23854C;
+    --rz-success-lighter: var(--mm-exito-suave);
+    --rz-success-dark: var(--mm-exito-oscuro);
+    --rz-success-darker: #0F4A24;
+    --rz-on-success-lighter: var(--mm-exito-oscuro);
+
+    --rz-warning: var(--mm-aviso);
+    --rz-warning-light: #BD5A0C;
+    --rz-warning-lighter: var(--mm-aviso-suave);
+    --rz-warning-dark: var(--mm-aviso-oscuro);
+    --rz-warning-darker: #6B3304;
+    --rz-on-warning-lighter: var(--mm-aviso-oscuro);
+
+    --rz-danger: var(--mm-error);
+    --rz-danger-light: #CF3A30;
+    --rz-danger-lighter: var(--mm-error-suave);
+    --rz-danger-dark: var(--mm-error-oscuro);
+    --rz-danger-darker: #74120A;
+    --rz-on-danger-lighter: var(--mm-error-oscuro);
+
+    --rz-info: var(--mm-info);
+    --rz-info-light: #177AA6;
+    --rz-info-lighter: var(--mm-info-suave);
+    --rz-info-dark: var(--mm-info-oscuro);
+    --rz-info-darker: #053C54;
+    --rz-on-info-lighter: var(--mm-info-oscuro);
+
+    /* Letra y títulos */
+    --rz-text-font-family: var(--mm-letra);
+    --rz-body-font-size: var(--mm-cuerpo);
+    --rz-body-line-height: var(--mm-cuerpo-interlineado);
+    --rz-body-background-color: var(--mm-fondo-suave);
+    --rz-text-h1-font-size: var(--mm-titulo-1);
+    --rz-text-h1-font-weight: var(--mm-titulo-peso);
+    --rz-text-h1-line-height: var(--mm-titulo-interlineado);
+    --rz-text-h1-letter-spacing: -.02em;
+    --rz-text-h2-font-size: var(--mm-titulo-2);
+    --rz-text-h2-font-weight: var(--mm-titulo-peso);
+    --rz-text-h2-line-height: var(--mm-titulo-interlineado);
+    --rz-text-h2-letter-spacing: -.02em;
+    --rz-text-h3-font-size: var(--mm-titulo-3);
+    --rz-text-h3-font-weight: var(--mm-titulo-peso);
+    --rz-text-h3-line-height: 1.3;
+    --rz-text-h3-letter-spacing: -.01em;
+    --rz-text-h4-font-size: 1rem;
+    --rz-text-h4-font-weight: 700;
+    --rz-text-h4-letter-spacing: 0;
+    --rz-text-h5-font-size: 1rem;
+    --rz-text-h5-font-weight: 700;
+    --rz-text-h6-font-size: 1rem;
+    --rz-text-h6-font-weight: 700;
+    --rz-text-h6-letter-spacing: 0;
+    --rz-text-subtitle1-font-weight: 700;
+    --rz-text-subtitle1-letter-spacing: 0;
+    --rz-text-subtitle2-font-weight: 700;
+    --rz-text-subtitle2-letter-spacing: 0;
+    --rz-text-body1-letter-spacing: 0;
+    --rz-text-body2-letter-spacing: 0;
+    --rz-text-caption-letter-spacing: 0;
+    --rz-text-caption-color: var(--rz-text-secondary-color);
+    --rz-text-button-letter-spacing: 0;
+    --rz-text-button-text-transform: none;
+    --rz-text-overline-letter-spacing: 0;
+    --rz-text-overline-text-transform: none;
+
+    /* Enlaces en azul; el magenta queda como acento */
+    --rz-link-color: var(--mm-azul);
+    --rz-link-hover-color: var(--mm-azul-oscuro);
+
+    /* Formas y sombras */
+    --rz-border-radius: var(--mm-radio-s);
+    --rz-shadow-1: var(--mm-sombra-s);
+    --rz-shadow-2: var(--mm-sombra-s);
+    --rz-shadow-3: var(--mm-sombra-s);
+    --rz-shadow-4: var(--mm-sombra-m);
+    --rz-shadow-5: var(--mm-sombra-m);
+    --rz-shadow-6: var(--mm-sombra-m);
+    --rz-border-normal: var(--rz-border-width) solid var(--mm-borde-campo);
+
+    --rz-button-border-radius: var(--mm-radio-pildora);
+    --rz-splitbutton-border-radius: var(--mm-radio-pildora);
+    --rz-button-shadow: none;
+    --rz-button-hover-shadow: none;
+    --rz-button-focus-shadow: none;
+    --rz-button-active-shadow: none;
+    --rz-button-disabled-opacity: .45;
+
+    --rz-card-border-radius: var(--mm-radio-tarjeta);
+    --rz-card-border: var(--rz-border-base-200);
+    --rz-card-shadow: none;
+    --rz-card-padding: 1.25rem;
+    --rz-panel-border-radius: var(--mm-radio-tarjeta);
+    --rz-panel-shadow: none;
+    --rz-dialog-border-radius: var(--mm-radio-m);
+    --rz-dialog-title-font-weight: 700;
+    --rz-dialog-title-letter-spacing: 0;
+    --rz-dialog-shadow: var(--mm-sombra-m);
+
+    --rz-badge-text-transform: none;
+    --rz-badge-letter-spacing: 0;
+    --rz-badge-font-weight: 600;
+    --rz-badge-border-radius: var(--mm-radio-pildora);
+    --rz-badge-pill-border-radius: var(--mm-radio-pildora);
+    --rz-badge-padding: .1875rem .625rem;
+    --rz-badge-pill-padding: .1875rem .625rem;
+
+    --rz-chip-background-color: var(--mm-azul-suave);
+    --rz-chip-color: var(--mm-azul);
+    --rz-chip-border-radius: var(--mm-radio-pildora);
+
+    --rz-alert-box-shadow: none;
+    --rz-notification-shadow: var(--mm-sombra-m);
+    --rz-checkbox-border-radius: 4px;
+    --rz-dropdown-panel-border: var(--rz-border-base-200);
+    --rz-dropdown-item-disabled-opacity: .45;
+
+    --rz-datepicker-panel-border: var(--rz-border-base-200);
+    --rz-datepicker-month-dropdown-width: 9rem;
+    --rz-datepicker-year-dropdown-width: 6.5rem;
+    --rz-datepicker-calendar-header-text-transform: none;
+    --rz-datepicker-calendar-selected-background-color: var(--mm-azul);
+    --rz-datepicker-calendar-selected-hover-background-color: var(--mm-azul-claro);
+    --rz-scheduler-header-text-transform: none;
+    --rz-steps-number-selected-background: var(--mm-azul);
+    --rz-steps-title-selected-color: var(--mm-azul);
+
+    --rz-tabs-tab-text-transform: none;
+    --rz-tabs-tab-letter-spacing: 0;
+    --rz-tabs-tab-font-size: .9375rem;
+    --rz-tabs-tab-font-weight: 600;
+    --rz-tabs-padding: 1.25rem 0 0;
+    --rz-tabs-tab-hover-background-color: var(--mm-azul-suave);
+    --rz-tabs-tab-focus-background-color: var(--mm-azul-suave);
+
+    --rz-grid-header-font-weight: 700;
+    --rz-grid-header-background-color: var(--mm-fondo-suave);
+    --rz-grid-header-sorted-background-color: var(--mm-azul-suave);
+    --rz-grid-hover-background-color: var(--mm-azul-suave);
+    --rz-grid-cell-border: var(--rz-border-base-200);
+    --rz-grid-bottom-cell-border: var(--rz-border-base-200);
+    --rz-grid-border: var(--rz-border-base-200);
+    --rz-grid-border-radius: var(--mm-radio-s);
+    --rz-grid-sort-icon-color: var(--mm-texto-secundario);
+    --rz-pager-summary-color: var(--rz-text-secondary-color);
+
+    --rz-switch-background-color: var(--mm-borde-campo);
+    --rz-switch-checked-background-color: var(--mm-azul);
+    --rz-switch-checked-circle-background-color: var(--mm-fondo);
+
+    --rz-progressbar-circular-value-endpoint: round;
+
+    /* Cabecera blanca y menú lateral */
+    --rz-header-background-color: var(--mm-fondo);
+    --rz-header-color: var(--mm-titulo);
+    --rz-header-shadow: none;
+    --rz-header-border: var(--rz-border-base-200);
+    --rz-header-min-height: 4rem;
+    /* El ancho va aquí y no en Style: en línea rompe el menú en móvil */
+    --rz-sidebar-width: 17rem;
+    --rz-sidebar-toggle-color: var(--mm-titulo);
+    --rz-sidebar-toggle-hover-color: var(--mm-azul);
+    --rz-sidebar-toggle-hover-background-color: var(--mm-azul-suave);
+    --rz-panel-menu-font-size: .9375rem;
+    --rz-panel-menu-item-border: none;
+    --rz-panel-menu-item-border-radius: var(--mm-radio-s);
+    --rz-panel-menu-item-padding-block: .625rem;
+    --rz-panel-menu-item-hover-background-color: var(--mm-azul-suave);
+    --rz-panel-menu-item-2nd-level-color: var(--mm-texto);
+    --rz-panel-menu-item-2nd-level-active-font-weight: 700;
+    --rz-panel-menu-item-2nd-level-hover-background-color: var(--mm-azul-suave);
+    --rz-panel-menu-icon-color: var(--rz-text-secondary-color);
+}
+
+/* ── Lo que material-base.css deja fijo, sin variable ── */
+
+/* Mayúsculas, interletrado y peso de los botones */
+.rz-button-lg,
+.rz-button-md,
+.rz-button-sm,
+.rz-button-xs,
+.rz-fileupload .rz-button,
+.rz-timepicker .rz-button-md,
+.rz-timespanpicker-unit-label {
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 700;
+}
+
+.rz-button-md { padding-inline: 1.125rem; min-height: 2.5rem; }
+.rz-button-sm { padding-inline: .875rem; min-height: 2rem; font-size: .8125rem; }
+.rz-button-md.rz-button-icon-only { padding: .625rem; }
+.rz-button-sm.rz-button-icon-only { padding: .5rem; }
+
+/* Foco del teclado bien visible: el tema base solo aclara el botón */
+.rz-button:focus-visible { outline: 2px solid var(--mm-azul); outline-offset: 2px; }
+
+/* Con la cabecera blanca, los enlaces no pueden ser blancos */
+.rz-header a,
+.rz-header a:hover,
+.rz-header a:focus { color: var(--rz-header-color); }
+
+/* Ruta de navegación: separador discreto y último nivel legible */
+.rz-breadcrumb { flex-wrap: wrap; font-size: .875rem; }
+.rz-breadcrumb-item { color: var(--rz-text-secondary-color); }
+.rz-breadcrumb-item + .rz-breadcrumb-item::before { content: "/" / ""; color: var(--rz-text-secondary-color); font-size: inherit; }
+
+/* Pestañas en una línea: si no caben, se desplazan */
+.rz-tabview-top > .rz-tabview-nav { overflow: auto hidden; scrollbar-width: none; border-bottom: var(--rz-border-base-200); }
+.rz-tabview-top > .rz-tabview-nav li { flex: none; }
+
+/* Calendario: que quepan enteros el mes («septiembre») y el año */
+.rz-calendar-header .rz-dropdown { --rz-input-padding-inline: .625rem; --rz-dropdown-trigger-icon-margin-inline: 0; --rz-dropdown-label-padding-inline: 0; --rz-input-font-size: .875rem; }
+
+/* Interruptor: el círculo queda dentro de la pista */
+.rz-switch { width: 2.375rem; min-width: 2.375rem; height: 1.375rem; }
+.rz-switch .rz-switch-circle::before { width: 1rem; height: 1rem; margin-block-start: -.5rem; inset-inline-start: .1875rem; }
+
+/* Tamaño cómodo para el dedo */
+@media (pointer: coarse) {
+    .rz-button-md,
+    .rz-button-sm { min-height: 2.75rem; min-width: 2.75rem; }
+}

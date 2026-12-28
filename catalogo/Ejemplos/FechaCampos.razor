@@ -1,0 +1,14 @@
+<div class="mm-formulario">
+    <RadzenFormField Text="Fecha de alta" Component="FechaAlta" Variant="Variant.Outlined">
+        <RadzenDatePicker Name="FechaAlta" @bind-Value="_alta" DateFormat="dd/MM/yyyy" AllowClear="true" />
+    </RadzenFormField>
+    <RadzenFormField Text="Próxima revisión" Component="FechaRevision" Variant="Variant.Outlined">
+        <ChildContent><RadzenDatePicker Name="FechaRevision" @bind-Value="_revision" DateFormat="dd/MM/yyyy" Min="@DateTime.Today" /></ChildContent>
+        <Helper><RadzenText TextStyle="TextStyle.Caption">Desde hoy en adelante.</RadzenText></Helper>
+    </RadzenFormField>
+</div>
+
+@code {
+    private DateTime? _alta = new(2026, 9, 1);
+    private DateTime? _revision;
+}

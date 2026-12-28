@@ -1,0 +1,23 @@
+@page "/componentes/tabla"
+
+<PaginaComponente Titulo="Tabla de datos"
+                  Entrada="Compacta, con el identificador en negrita y fijo. Si no cabe, se desplaza ella, nunca la página."
+                  Si="@Si" No="@No">
+    <Ejemplo Titulo="Tabla compacta" Nota="Para verla con filtros y acciones, abre el listado modelo." Tipo="typeof(TablaDatos)" />
+</PaginaComponente>
+
+@code {
+    private static readonly string[] Si =
+    [
+        "Para comparar registros con los mismos datos.",
+        "Con el identificador en la primera columna y los datos secundarios debajo.",
+        "Con EmptyText que explique por qué no hay nada.",
+    ];
+
+    private static readonly string[] No =
+    [
+        "No combines los filtros de arriba con la fila de filtros de la propia tabla (AllowFiltering).",
+        "Para los datos de un solo registro: usa una ficha.",
+        "No fijes más de una columna: en móvil no quedaría sitio.",
+    ];
+}

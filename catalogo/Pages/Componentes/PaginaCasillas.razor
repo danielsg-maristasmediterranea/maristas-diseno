@@ -1,0 +1,23 @@
+@page "/componentes/casillas"
+
+<PaginaComponente Titulo="Casillas e interruptor"
+                  Entrada="La etiqueta va siempre a la derecha y también se puede pulsar."
+                  Si="@Si" No="@No">
+    <Ejemplo Titulo="Casilla, interruptor y opciones" Tipo="typeof(CasillasOpciones)" />
+</PaginaComponente>
+
+@code {
+    private static readonly string[] Si =
+    [
+        "Casilla: un sí o no que se guarda con el resto del formulario.",
+        "Interruptor: activar o desactivar una función.",
+        "Opciones: elegir una entre dos y cuatro que caben a la vista.",
+    ];
+
+    private static readonly string[] No =
+    [
+        "Para mostrar un sí o no en consulta: escribe «Sí» o «No».",
+        "No redactes la etiqueta en negativo («No recibir avisos»).",
+        "Con más de cuatro opciones: usa un desplegable.",
+    ];
+}

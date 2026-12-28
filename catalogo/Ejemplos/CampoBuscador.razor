@@ -1,0 +1,13 @@
+@* Etiqueta fija: así el texto de ayuda se ve siempre, junto a la lupa. *@
+<RadzenFormField Text="Buscar" Component="Buscador" Variant="Variant.Outlined" AllowFloatingLabel="false" Style="width: min(100%, 28rem);">
+    <Start><RadzenIcon Icon="search" aria-hidden="true" /></Start>
+    <ChildContent>
+        <RadzenTextBox Name="Buscador" @bind-Value="_texto" Immediate="true" Placeholder="Código, nombre, ubicación…"
+                       aria-label="Buscar por código, nombre o ubicación" />
+    </ChildContent>
+</RadzenFormField>
+<p class="mm-secundario" aria-live="polite">@(string.IsNullOrWhiteSpace(_texto) ? "Escribe para buscar." : $"Buscando «{_texto}».")</p>
+
+@code {
+    private string? _texto;
+}

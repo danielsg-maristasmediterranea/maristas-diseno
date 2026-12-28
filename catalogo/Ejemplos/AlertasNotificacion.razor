@@ -1,0 +1,4 @@
+@inject NotificationService Avisos
+
+<RadzenButton Text="Guardar cambios" Icon="save"
+              Click="@(() => Avisos.Notify(NotificationSeverity.Success, "Cambios guardados", "EQ-0001 está al día."))" />

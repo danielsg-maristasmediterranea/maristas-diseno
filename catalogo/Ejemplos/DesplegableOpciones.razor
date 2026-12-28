@@ -1,0 +1,25 @@
+<div class="mm-formulario">
+    <RadzenFormField Text="Tipo" Component="DesplegableTipo" Variant="Variant.Outlined">
+        <RadzenDropDown Name="DesplegableTipo" @bind-Value="_tipo" Data="@Tipos" AllowClear="true" />
+    </RadzenFormField>
+    <RadzenFormField Text="Centros" Component="DesplegableCentros" Variant="Variant.Outlined">
+        <RadzenDropDown Name="DesplegableCentros" TValue="IEnumerable<string>" @bind-Value="_centros" Data="@Centros"
+                        Multiple="true" Chips="true" AllowClear="true" Placeholder="Todos" />
+    </RadzenFormField>
+    <RadzenFormField Text="Ubicación" Component="DesplegableUbicacion" Variant="Variant.Outlined">
+        <RadzenDropDown Name="DesplegableUbicacion" @bind-Value="_ubicacion" Data="@Ubicaciones" AllowClear="true"
+                        AllowFiltering="true" FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive"
+                        FilterPlaceholder="Buscar ubicación" EmptyText="No hay ubicaciones con ese nombre." />
+    </RadzenFormField>
+</div>
+
+@code {
+    // Listas fijas: si el desplegable múltiple recibe una lista nueva en cada pintado, pierde lo marcado.
+    private static readonly string[] Tipos = ["Portátil", "Tableta", "Proyector", "Impresora"];
+    private static readonly string[] Centros = ["Centro Norte", "Centro Sur", "Centro Este"];
+    private static readonly string[] Ubicaciones = [.. Enumerable.Range(1, 20).Select(n => $"Aula {n}")];
+
+    private string? _tipo = "Portátil";
+    private string? _ubicacion;
+    private IEnumerable<string> _centros = ["Centro Norte", "Centro Sur"];
+}

@@ -1,0 +1,56 @@
+# Diseño de Maristas Mediterránea
+
+Manual de marca y catálogo de componentes para el Portal y las demás aplicaciones de Maristas Mediterránea.
+
+- **Verlo:** arranca el catálogo.
+- **Las reglas:** [AGENTS.md](AGENTS.md), para personas y para agentes de IA.
+
+## Arrancar el catálogo
+
+Necesitas el SDK de .NET 10.
+
+```bash
+dotnet run --project catalogo
+```
+
+Ábrelo en <http://localhost:5210>.
+
+## Usar el tema en otra aplicación
+
+Copia la carpeta `catalogo/wwwroot/tema` dentro del `wwwroot` (o la carpeta pública) de tu aplicación. No edites la copia: los cambios se hacen en este repositorio.
+
+### Con Radzen
+
+Radzen.Blazor 9.0.5 y su tema gratuito `material-base`. Carga los ficheros en este orden:
+
+```html
+<link rel="stylesheet" href="_content/Radzen.Blazor/css/material-base.css" />
+<link rel="stylesheet" href="tema/maristas-marca.css" />
+<link rel="stylesheet" href="tema/maristas-radzen.css" />
+<link rel="stylesheet" href="tema/maristas-patrones.css" />
+```
+
+Copia también `catalogo/TextosRadzen.cs`, que pone en español los textos propios de Radzen, cambia su `namespace` y regístralo en `Program.cs`:
+
+```csharp
+builder.Services.AddScoped<IComponentActivator, TextosRadzen>();
+```
+
+Si la aplicación usa `<RadzenTheme>`, quítalo: carga el tema por su cuenta y puede quedar después del nuestro.
+
+### Sin Radzen
+
+Carga `maristas-marca.css` y usa sus variables. `maristas-patrones.css` es opcional: da la cabecera, los paneles y la lectura de datos de las pantallas de gestión.
+
+```html
+<link rel="stylesheet" href="tema/maristas-marca.css" />
+<style>
+    body { background: var(--mm-fondo); color: var(--mm-texto); font: var(--mm-cuerpo)/var(--mm-cuerpo-interlineado) var(--mm-letra); }
+    h1 { color: var(--mm-titulo); font-size: var(--mm-titulo-1); font-weight: var(--mm-titulo-peso); line-height: var(--mm-titulo-interlineado); }
+    .boton { border: 0; border-radius: var(--mm-radio-pildora); padding: .75rem 1.25rem; background: var(--mm-azul); color: #fff; font: 700 1rem var(--mm-letra); }
+</style>
+```
+
+Para una web pública, añade `data-variante="publica"` a la etiqueta `html`.
+
+La letra se carga desde Google Fonts.

@@ -1,0 +1,22 @@
+@page "/componentes/fecha"
+
+<PaginaComponente Titulo="Fecha"
+                  Entrada="Las fechas se escriben y se muestran siempre como dd/MM/yyyy, con barras."
+                  Si="@Si" No="@No">
+    <Ejemplo Titulo="Campo de fecha" Nota="Se puede escribir o elegir en el calendario." Tipo="typeof(FechaCampos)" />
+</PaginaComponente>
+
+@code {
+    private static readonly string[] Si =
+    [
+        "Para una fecha concreta: alta, vencimiento, revisión.",
+        "Con Min y Max cuando solo valgan ciertas fechas.",
+        "En las tablas, con FormatString {0:dd/MM/yyyy}.",
+    ];
+
+    private static readonly string[] No =
+    [
+        "Para elegir solo un año o un curso: usa un desplegable.",
+        "No uses guiones ni meses abreviados.",
+    ];
+}

@@ -1,0 +1,174 @@
+@page "/marca"
+@using System.Globalization
+@using System.Text.RegularExpressions
+@inject HttpClient Http
+
+<PageTitle>Marca · Diseño Maristas</PageTitle>
+
+<div class="mm-pagina">
+    <header class="mm-cabecera">
+        <RadzenBreadCrumb>
+            <RadzenBreadCrumbItem Path="./" Text="Inicio" />
+            <RadzenBreadCrumbItem Text="Marca" />
+        </RadzenBreadCrumb>
+        <a class="mm-ruta-movil" href="">‹ Inicio</a>
+        <h1>Marca</h1>
+        <p class="cat-entrada">Una sola marca con dos variantes: la web pública, con títulos grandes y mucho aire, y la de gestión, compacta para tablas y formularios.</p>
+    </header>
+
+    <h2>Logos</h2>
+    <div class="cat-logos">
+        <figure class="mm-panel">
+            <div><img src="tema/logos/logo_horizontal_grande.png" alt="Logo horizontal de Maristas Provincia Mediterránea" /></div>
+            <figcaption><strong>Horizontal grande</strong><br />Webs, documentos e impresión. <code>logo_horizontal_grande.png</code></figcaption>
+        </figure>
+        <figure class="mm-panel">
+            <div><img src="tema/logos/logo_horizontal.png" width="115" height="45" alt="Logo horizontal pequeño" /></div>
+            <figcaption><strong>Horizontal pequeño</strong><br />Cabecera de las aplicaciones, a su tamaño (115 × 45). <code>logo_horizontal.png</code></figcaption>
+        </figure>
+        <figure class="mm-panel">
+            <div><img src="tema/logos/logo_maristas.png" width="38" height="46" alt="Símbolo de Maristas" /></div>
+            <figcaption><strong>Símbolo</strong><br />Icono de la pestaña y espacios muy pequeños (38 × 46). <code>logo_maristas.png</code></figcaption>
+        </figure>
+    </div>
+    <div class="mm-panel">
+        <ul style="margin: 0; padding-inline-start: 1.125rem;">
+            <li>Siempre sobre blanco o un fondo muy claro. No hay versión para fondos oscuros.</li>
+            <li>No lo redibujes, deformes, recolorees ni le pongas sombra.</li>
+            <li>Deja alrededor un margen libre de al menos la cuarta parte de su altura.</li>
+            <li>No amplíes los dos pequeños: para tamaños mayores usa el grande.</li>
+        </ul>
+    </div>
+
+    <h2>Colores</h2>
+    <p>El azul manda: botones, enlaces y elemento activo. El magenta es el acento. El rosa solo decora: no llega al contraste necesario para un texto normal.</p>
+    @if (_error)
+    {
+        <RadzenAlert AlertStyle="AlertStyle.Danger" Shade="Shade.Lighter" Variant="Variant.Flat" AllowClose="false">No se han podido cargar los colores. Recarga la página.</RadzenAlert>
+    }
+    else if (_colores.Count == 0)
+    {
+        <div class="mm-cargando" role="status">Cargando colores…</div>
+    }
+    <ul class="cat-rejilla cat-colores">
+        @foreach (var c in _colores)
+        {
+            <li class="mm-panel cat-color">
+                <div style="background: @c.Hex;"></div>
+                <div>
+                    <strong>@c.Nombre</strong>
+                    <span>@c.Hex</span>
+                    <span class="mm-secundario">Contraste con blanco: @c.Contraste.ToString("0.0", CultureInfo.CurrentCulture)</span>
+                </div>
+            </li>
+        }
+    </ul>
+    <p class="cat-nota">Los valores se leen de <code>maristas-marca.css</code>. Para texto normal hace falta un contraste de 4,5; para texto grande, bordes de campos e iconos, 3. El verde de WhatsApp es solo para WhatsApp: no es color de marca.</p>
+
+    <h2>Letra</h2>
+    <div class="mm-panel cat-pila">
+        <p>Plus Jakarta Sans en todo. Pesos: 400 para texto, 600 para etiquetas, 700 para títulos y botones, 800 para los títulos de la web pública.</p>
+        <p style="font-size: 1.5rem; font-weight: 700; color: var(--mm-titulo);">Aprender, acompañar, compartir</p>
+        <p>ABCDEFGHIJKLMNÑOPQRSTUVWXYZ abcdefghijklmnñopqrstuvwxyz áéíóúüç 0123456789 €</p>
+    </div>
+
+    <h2>Dos variantes</h2>
+    <div class="cat-uso">
+        <section class="mm-panel cat-variante" data-variante="gestion">
+            <h3>Gestión</h3>
+            <div class="t1">Equipos</div>
+            <div class="t2">Datos de compra</div>
+            <div class="cuerpo">Texto de una pantalla de trabajo. Mucha información en poco espacio, sin agobiar.</div>
+            <p class="cat-nota">Es la de partida. La acción principal va en azul.</p>
+        </section>
+        <section class="mm-panel cat-variante" data-variante="publica">
+            <h3>Web pública</h3>
+            <div class="t1">Educar con corazón</div>
+            <div class="t2">Dónde estamos</div>
+            <div class="cuerpo">Texto para quien nos visita por primera vez. Frases cortas y mucho aire.</div>
+            <div class="cta" aria-hidden="true">Pide información</div>
+            <p class="cat-nota">Se activa con <code>data-variante="publica"</code> en <code>html</code>. La llamada principal puede ir en magenta.</p>
+        </section>
+    </div>
+
+    <h2>Espacios, esquinas y sombras</h2>
+    <div class="mm-panel cat-tabla" tabindex="0" role="region" aria-label="Espacios y esquinas">
+        <table>
+            <thead><tr><th>Variable</th><th>Valor</th><th>Para qué</th></tr></thead>
+            <tbody>
+                <tr><td><code>--mm-espacio-1</code> a <code>-12</code></td><td>4, 8, 12, 16, 24, 32 y 48 px</td><td>Separaciones. Siempre múltiplos de 4</td></tr>
+                <tr><td><code>--mm-radio-s</code></td><td>10 px</td><td>Campos, tablas, alertas</td></tr>
+                <tr><td><code>--mm-radio-m</code></td><td>16 px</td><td>Tarjetas y diálogos de gestión</td></tr>
+                <tr><td><code>--mm-radio-l</code></td><td>24 px</td><td>Tarjetas y fotos de la web pública</td></tr>
+                <tr><td><code>--mm-radio-pildora</code></td><td>Completa</td><td>Botones y etiquetas</td></tr>
+                <tr><td><code>--mm-seccion</code></td><td>24 px o hasta 104 px</td><td>Aire entre secciones, según la variante</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="cat-rejilla">
+        <div class="cat-muestra" style="border-radius: var(--mm-radio-s); box-shadow: var(--mm-sombra-s);">Sombra s, radio s</div>
+        <div class="cat-muestra" style="border-radius: var(--mm-radio-m); box-shadow: var(--mm-sombra-m);">Sombra m, radio m</div>
+        <div class="cat-muestra" style="border-radius: var(--mm-radio-l); border: 1px solid var(--mm-linea);">Sin sombra, radio l</div>
+    </div>
+    <p class="cat-nota">En gestión, las tarjetas llevan borde y no sombra. La sombra m queda para lo que flota: menús, calendarios y diálogos.</p>
+
+    <h2>Iconos</h2>
+    <div class="mm-panel cat-pila">
+        <p>Material Symbols, de línea: ya vienen con Radzen. Acompañan a un texto; si van solos, necesitan <code>aria-label</code>. Usa siempre el mismo para la misma acción.</p>
+        <div class="mm-acciones" style="gap: 1.25rem;">
+            @foreach (var (icono, texto) in Iconos)
+            {
+                <span class="mm-acciones"><RadzenIcon Icon="@icono" aria-hidden="true" Style="color: var(--mm-azul);" />@texto</span>
+            }
+        </div>
+    </div>
+
+    <h2>Tono de los textos</h2>
+    <div class="mm-panel cat-tabla" tabindex="0" role="region" aria-label="Ejemplos de textos">
+        <table>
+            <thead><tr><th>Mejor así</th><th>Así no</th><th>Por qué</th></tr></thead>
+            <tbody>
+                <tr><td>Guardar cambios</td><td>ACEPTAR</td><td>Verbo de la tarea y nada en mayúsculas</td></tr>
+                <tr><td>Escribe el nombre del equipo.</td><td>Campo obligatorio no válido</td><td>Dice qué hacer</td></tr>
+                <tr><td>No tienes acceso al inventario. Pide permiso a quien lo administra.</td><td>Error 403</td><td>Explica y da una salida</td></tr>
+                <tr><td>No hay equipos con estos filtros.</td><td>Sin resultados</td><td>Dice por qué está vacío</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p>Tratamos de tú, con frases cortas y palabras de uso diario. Una sola idea por mensaje.</p>
+</div>
+
+@code {
+    private record ColorMarca(string Nombre, string Hex, double Contraste);
+
+    private static readonly (string Icono, string Texto)[] Iconos =
+        [("add", "Nuevo"), ("edit", "Editar"), ("save", "Guardar"), ("delete", "Borrar"), ("search", "Buscar"), ("tune", "Filtros"), ("download", "Exportar"), ("arrow_back", "Volver")];
+
+    private List<ColorMarca> _colores = [];
+    private bool _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var css = await Http.GetStringAsync("tema/maristas-marca.css");
+            _colores = [.. Regex.Matches(css, @"(--mm-[\w-]+):\s*(#[0-9A-Fa-f]{6});")
+                .Select(m => new ColorMarca(m.Groups[1].Value, m.Groups[2].Value.ToUpperInvariant(), ContrasteConBlanco(m.Groups[2].Value)))];
+        }
+        catch (HttpRequestException)
+        {
+            _error = true;
+        }
+    }
+
+    // Fórmula de WCAG 2.
+    private static double ContrasteConBlanco(string hex)
+    {
+        double Canal(int i)
+        {
+            var c = Convert.ToInt32(hex.Substring(i, 2), 16) / 255d;
+            return c <= 0.03928 ? c / 12.92 : Math.Pow((c + 0.055) / 1.055, 2.4);
+        }
+        return 1.05 / (0.2126 * Canal(1) + 0.7152 * Canal(3) + 0.0722 * Canal(5) + 0.05);
+    }
+}

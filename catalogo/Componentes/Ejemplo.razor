@@ -1,0 +1,60 @@
+@* Muestra un componente de Ejemplos/ funcionando y el código de ese mismo fichero. *@
+@inject IJSRuntime JS
+
+<section class="mm-panel cat-ejemplo">
+    <header>
+        <h3>@Titulo</h3>
+        @if (Nota is not null)
+        {
+            <p>@Nota</p>
+        }
+    </header>
+    <div class="cat-vivo"><DynamicComponent Type="@Tipo" /></div>
+    <div class="cat-barra">
+        <RadzenButton Text="@(_verCodigo ? "Ocultar código" : "Ver código")" Icon="code" Variant="Variant.Text" Size="ButtonSize.Small"
+                      aria-expanded="@(_verCodigo ? "true" : "false")" aria-label="@($"{(_verCodigo ? "Ocultar" : "Ver")} código: {Titulo}")"
+                      Click="@(() => _verCodigo = !_verCodigo)" />
+        <RadzenButton Text="@(_copiado ? "Copiado" : "Copiar")" Icon="@(_copiado ? "check" : "content_copy")" Variant="Variant.Text" Size="ButtonSize.Small"
+                      aria-label="@($"Copiar código: {Titulo}")" Click="@Copiar" />
+        <span class="rz-visually-hidden" role="status">@(_copiado ? "Código copiado" : "")</span>
+    </div>
+    @if (_verCodigo)
+    {
+        <pre class="cat-codigo" tabindex="0" aria-label="@($"Código: {Titulo}")"><code>@_codigo</code></pre>
+    }
+</section>
+
+@code {
+    [Parameter, EditorRequired] public string Titulo { get; set; } = "";
+    [Parameter] public string? Nota { get; set; }
+    [Parameter, EditorRequired] public Type Tipo { get; set; } = default!;
+
+    private string _codigo = "";
+    private bool _verCodigo;
+    private bool _copiado;
+
+    protected override void OnInitialized()
+    {
+        using var recurso = typeof(Ejemplo).Assembly.GetManifestResourceStream($"{Tipo.Name}.razor")!;
+        using var lector = new StreamReader(recurso);
+        _codigo = lector.ReadToEnd().Trim();
+    }
+
+    private async Task Copiar()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", _codigo);
+        }
+        catch (JSException)
+        {
+            // El navegador no deja copiar: se enseña el código para seleccionarlo a mano.
+            _verCodigo = true;
+            return;
+        }
+        _copiado = true;
+        StateHasChanged();
+        await Task.Delay(2000);
+        _copiado = false;
+    }
+}

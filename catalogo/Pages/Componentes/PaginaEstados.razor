@@ -1,0 +1,23 @@
+@page "/componentes/estados"
+
+<PaginaComponente Titulo="Carga y vacío"
+                  Entrada="El título de la página se ve siempre, también mientras llegan los datos."
+                  Si="@Si" No="@No">
+    <Ejemplo Titulo="Cargando" Tipo="typeof(EstadoCarga)" />
+    <Ejemplo Titulo="Los filtros no dejan nada" Nota="Explica el motivo y ofrece la salida." Tipo="typeof(EstadoVacio)" />
+    <Ejemplo Titulo="Todavía no hay registros" Nota="Invita a crear el primero, si la persona tiene permiso." Tipo="typeof(EstadoSinRegistros)" />
+</PaginaComponente>
+
+@code {
+    private static readonly string[] Si =
+    [
+        "Carga: siempre que la espera se note.",
+        "Vacío: siempre que una lista pueda quedarse sin filas.",
+    ];
+
+    private static readonly string[] No =
+    [
+        "No dejes la tabla en blanco sin explicación.",
+        "No uses el estado vacío para un error: usa una alerta.",
+    ];
+}

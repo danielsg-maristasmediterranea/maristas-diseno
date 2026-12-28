@@ -1,0 +1,29 @@
+@inject DialogService Dialogos
+@inject NotificationService Avisos
+
+<div class="mm-acciones">
+    <RadzenButton Text="Guardar cambios" Icon="save" IsBusy="@_guardando" BusyText="Guardando…" Click="@Guardar" />
+    <RadzenButton Text="Desactivado" Icon="block" Disabled="true" />
+    <RadzenButton Text="Borrar equipo" Icon="delete" ButtonStyle="ButtonStyle.Danger" Variant="Variant.Outlined" Click="@Borrar" />
+    <RadzenButton Icon="edit" Variant="Variant.Text" Size="ButtonSize.Small" aria-label="Editar EQ-0001" title="Editar" />
+</div>
+
+@code {
+    private bool _guardando;
+
+    private async Task Guardar()
+    {
+        _guardando = true;
+        await Task.Delay(1200);
+        _guardando = false;
+        Avisos.Notify(NotificationSeverity.Success, "Cambios guardados");
+    }
+
+    private async Task Borrar()
+    {
+        // La confirmación nombra el registro y el botón repite el verbo.
+        var confirmado = await Dialogos.Confirm("Se borrará el equipo EQ-0001 y su historial. No se puede deshacer.", "¿Borrar EQ-0001?",
+            new ConfirmOptions { OkButtonText = "Borrar equipo", CancelButtonText = "Cancelar" });
+        if (confirmado == true) Avisos.Notify(NotificationSeverity.Success, "Equipo EQ-0001 borrado");
+    }
+}

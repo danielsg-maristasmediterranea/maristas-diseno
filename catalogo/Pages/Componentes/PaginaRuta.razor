@@ -1,0 +1,22 @@
+@page "/componentes/ruta"
+
+<PaginaComponente Titulo="Ruta de navegación"
+                  Entrada="Va siempre encima del título y a la izquierda. El último nivel es la página actual y no lleva enlace."
+                  Si="@Si" No="@No">
+    <Ejemplo Titulo="Ruta de una ficha" Nota="En móvil basta con el nivel anterior: «‹ Equipos»." Tipo="typeof(RutaNavegacion)" />
+</PaginaComponente>
+
+@code {
+    private static readonly string[] Si =
+    [
+        "En todas las páginas que cuelgan de otra.",
+        "Con los mismos nombres que el menú.",
+    ];
+
+    private static readonly string[] No =
+    [
+        "En la portada.",
+        "No la pongas a la derecha ni debajo del título.",
+        "No sustituye a «Volver al listado» en una ficha.",
+    ];
+}

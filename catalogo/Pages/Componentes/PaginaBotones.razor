@@ -1,0 +1,26 @@
+@page "/componentes/botones"
+
+<PaginaComponente Titulo="Botones"
+                  Entrada="Un solo botón relleno por zona: es la acción principal. Las demás van con borde o solo con texto."
+                  Si="@Si" No="@No">
+    <Ejemplo Titulo="Jerarquía" Nota="De más a menos peso: principal, secundaria, del listado y neutra." Tipo="typeof(BotonesJerarquia)" />
+    <Ejemplo Titulo="Estados y borrado" Nota="Guardar se bloquea mientras trabaja. Borrar siempre pide confirmación y nombra el registro." Tipo="typeof(BotonesEstados)" />
+</PaginaComponente>
+
+@code {
+    private static readonly string[] Si =
+    [
+        "Para hacer algo: guardar, crear, exportar, borrar.",
+        "Con el verbo de la tarea: «Guardar cambios», «Nuevo equipo».",
+        "Pequeño (Small) en cabeceras de página, listados y filas; normal en el pie de un formulario.",
+        "Solo con icono en espacios muy justos, siempre con aria-label y title.",
+    ];
+
+    private static readonly string[] No =
+    [
+        "Para ir a otra página dentro de un texto: usa un enlace.",
+        "No uses ButtonStyle.Secondary: el magenta compite con el azul principal.",
+        "No pongas dos botones rellenos juntos.",
+        "No escribas «Aceptar» u «OK»: di qué va a pasar.",
+    ];
+}

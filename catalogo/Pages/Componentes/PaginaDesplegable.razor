@@ -1,0 +1,23 @@
+@page "/componentes/desplegable"
+
+<PaginaComponente Titulo="Desplegable"
+                  Entrada="Para elegir de una lista cerrada. Con listas largas, añade buscador dentro."
+                  Si="@Si" No="@No">
+    <Ejemplo Titulo="Una opción, varias y con buscador" Tipo="typeof(DesplegableOpciones)" />
+</PaginaComponente>
+
+@code {
+    private static readonly string[] Si =
+    [
+        "A partir de unas cinco opciones.",
+        "Con selección múltiple y etiquetas (Chips) en los filtros de un listado.",
+        "Con AllowFiltering cuando hay más de unas quince opciones.",
+    ];
+
+    private static readonly string[] No =
+    [
+        "Con dos o tres opciones que caben a la vista: usa opciones (RadioButtonList).",
+        "Para un sí o no: usa una casilla.",
+        "No crees la lista en cada pintado: el desplegable múltiple pierde lo marcado.",
+    ];
+}

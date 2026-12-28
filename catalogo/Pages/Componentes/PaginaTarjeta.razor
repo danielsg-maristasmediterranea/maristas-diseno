@@ -1,0 +1,22 @@
+@page "/componentes/tarjeta"
+
+<PaginaComponente Titulo="Tarjeta"
+                  Entrada="Superficie blanca con borde fino y esquinas de 16 px, sin sombra. Agrupa lo que va junto."
+                  Si="@Si" No="@No">
+    <Ejemplo Titulo="Tarjeta con datos en modo consulta" Nota="Los datos vacíos se muestran con una raya." Tipo="typeof(TarjetaDatos)" />
+</PaginaComponente>
+
+@code {
+    private static readonly string[] Si =
+    [
+        "Para el contenido principal de una página de gestión.",
+        "Para separar bloques que se entienden por sí solos.",
+    ];
+
+    private static readonly string[] No =
+    [
+        "No metas tarjetas dentro de tarjetas: usa títulos de sección.",
+        "No repitas dentro el título de la página.",
+        "No uses la tarjeta antigua de Bootstrap (card shadow mb-4).",
+    ];
+}

@@ -1,0 +1,173 @@
+@page "/modelos/equipos/{Id:int}"
+@* Página modelo: ficha con consulta y edición. Los campos solo aparecen al pulsar «Editar». *@
+@inject NavigationManager Navegacion
+@inject NotificationService Avisos
+
+<PageTitle>@(_equipo?.Codigo ?? "Equipo")</PageTitle>
+
+<div class="mm-pagina">
+    <header class="mm-cabecera">
+        <RadzenBreadCrumb>
+            <RadzenBreadCrumbItem Path="./" Text="Inicio" />
+            <RadzenBreadCrumbItem Path="modelos/equipos" Text="Equipos" />
+            <RadzenBreadCrumbItem Text="@(_equipo?.Codigo ?? "Equipo")" />
+        </RadzenBreadCrumb>
+        <a class="mm-ruta-movil" href="modelos/equipos">‹ Equipos</a>
+        <div class="mm-titular">
+            <div class="mm-titulo">
+                <h1>@(_equipo is null ? "Equipo" : $"{_equipo.Codigo} · {_equipo.Nombre}")</h1>
+                @if (_equipo is not null)
+                {
+                    <RadzenBadge Text="@_equipo.Estado" BadgeStyle="@EstadosVista.Estilo(_equipo.Estado)" Shade="Shade.Lighter" />
+                }
+            </div>
+            <div class="mm-acciones">
+                <RadzenButton Text="Volver al listado" Icon="arrow_back" ButtonStyle="ButtonStyle.Base" Variant="Variant.Outlined"
+                              Size="ButtonSize.Small" Click="@(() => Navegacion.NavigateTo("modelos/equipos"))" />
+                @if (_equipo is not null && _form is null)
+                {
+                    <RadzenButton Text="Editar" Icon="edit" Size="ButtonSize.Small" Click="@(() => _form = _equipo.Copia())" />
+                }
+            </div>
+        </div>
+    </header>
+
+    @if (_equipo is null)
+    {
+        <RadzenAlert AlertStyle="AlertStyle.Danger" Shade="Shade.Lighter" Variant="Variant.Flat" AllowClose="false">
+            No se ha encontrado el equipo. Puede que se haya borrado.
+        </RadzenAlert>
+    }
+    else
+    {
+        <RadzenTabs RenderMode="TabRenderMode.Client">
+            <Tabs>
+                <RadzenTabsItem Text="General" Icon="info">
+                    <RadzenCard class="mm-panel">
+                        @if (_form is null)
+                        {
+                            <h2 class="mm-seccion">Identificación</h2>
+                            <dl class="mm-lectura">
+                                @Dato("Código", _equipo.Codigo)
+                                @Dato("Nombre", _equipo.Nombre)
+                                @Dato("Tipo", _equipo.Tipo)
+                                @Dato("Número de serie", _equipo.NumeroSerie)
+                            </dl>
+                            <h2 class="mm-seccion">Ubicación</h2>
+                            <dl class="mm-lectura">
+                                @Dato("Centro", _equipo.Centro)
+                                @Dato("Lugar", _equipo.Ubicacion)
+                                @Dato("Estado", _equipo.Estado)
+                            </dl>
+                            <h2 class="mm-seccion">Compra y revisión</h2>
+                            <dl class="mm-lectura">
+                                @Dato("Fecha de compra", _equipo.FechaCompra?.ToString("dd/MM/yyyy"))
+                                @Dato("Precio", _equipo.Precio is { } p ? $"{p:N2} €" : null)
+                                @Dato("Próxima revisión", _equipo.ProximaRevision?.ToString("dd/MM/yyyy"))
+                                @Dato("Avisar de la revisión", _equipo.AvisarRevision ? "Sí" : "No")
+                                @Dato("Observaciones", _equipo.Observaciones, "mm-completo")
+                            </dl>
+                        }
+                        else
+                        {
+                            <RadzenTemplateForm TItem="Equipo" Data="@_form" Submit="@Guardar">
+                                <h2 class="mm-seccion">Identificación</h2>
+                                <div class="mm-formulario">
+                                    <RadzenFormField Text="Nombre *" Component="FichaNombre" Variant="Variant.Outlined">
+                                        <ChildContent><RadzenTextBox Name="FichaNombre" @bind-Value="_form.Nombre" MaxLength="80" /></ChildContent>
+                                        <Helper><RadzenRequiredValidator Component="FichaNombre" Text="Escribe el nombre del equipo." /></Helper>
+                                    </RadzenFormField>
+                                    <RadzenFormField Text="Tipo" Component="FichaTipo" Variant="Variant.Outlined">
+                                        <RadzenDropDown Name="FichaTipo" @bind-Value="_form.Tipo" Data="@EquiposDemo.Tipos" />
+                                    </RadzenFormField>
+                                    <RadzenFormField Text="Número de serie" Component="FichaSerie" Variant="Variant.Outlined">
+                                        <RadzenTextBox Name="FichaSerie" @bind-Value="_form.NumeroSerie" MaxLength="40" />
+                                    </RadzenFormField>
+                                </div>
+                                <h2 class="mm-seccion">Ubicación</h2>
+                                <div class="mm-formulario">
+                                    <RadzenFormField Text="Centro" Component="FichaCentro" Variant="Variant.Outlined">
+                                        <RadzenDropDown Name="FichaCentro" @bind-Value="_form.Centro" Data="@EquiposDemo.Centros" />
+                                    </RadzenFormField>
+                                    <RadzenFormField Text="Lugar" Component="FichaLugar" Variant="Variant.Outlined">
+                                        <RadzenTextBox Name="FichaLugar" @bind-Value="_form.Ubicacion" MaxLength="80" />
+                                    </RadzenFormField>
+                                    <RadzenFormField Text="Estado" Component="FichaEstado" Variant="Variant.Outlined">
+                                        <RadzenDropDown Name="FichaEstado" @bind-Value="_form.Estado" Data="@EquiposDemo.Estados" />
+                                    </RadzenFormField>
+                                </div>
+                                <h2 class="mm-seccion">Compra y revisión</h2>
+                                <div class="mm-formulario">
+                                    <RadzenFormField Text="Fecha de compra" Component="FichaCompra" Variant="Variant.Outlined">
+                                        <RadzenDatePicker Name="FichaCompra" @bind-Value="_form.FechaCompra" DateFormat="dd/MM/yyyy" />
+                                    </RadzenFormField>
+                                    <RadzenFormField Text="Precio (€)" Component="FichaPrecio" Variant="Variant.Outlined">
+                                        <RadzenNumeric Name="FichaPrecio" @bind-Value="_form.Precio" Format="N2" Min="0" ShowUpDown="false" />
+                                    </RadzenFormField>
+                                    <RadzenFormField Text="Próxima revisión" Component="FichaRevision" Variant="Variant.Outlined">
+                                        <RadzenDatePicker Name="FichaRevision" @bind-Value="_form.ProximaRevision" DateFormat="dd/MM/yyyy" AllowClear="true" />
+                                    </RadzenFormField>
+                                    <div class="mm-opcion mm-completo">
+                                        <RadzenSwitch Name="FichaAvisar" @bind-Value="_form.AvisarRevision" />
+                                        <RadzenLabel Component="FichaAvisar" Text="Avisar de la revisión" />
+                                    </div>
+                                    <RadzenFormField Text="Observaciones" Component="FichaObservaciones" Variant="Variant.Outlined" class="mm-completo">
+                                        <RadzenTextArea Name="FichaObservaciones" @bind-Value="_form.Observaciones" Rows="3" />
+                                    </RadzenFormField>
+                                </div>
+                                <div class="mm-pie-formulario">
+                                    <RadzenButton ButtonType="ButtonType.Submit" Text="Guardar cambios" Icon="save" IsBusy="@_guardando" BusyText="Guardando…" />
+                                    <RadzenButton Text="Cancelar" ButtonStyle="ButtonStyle.Base" Variant="Variant.Outlined" Disabled="@_guardando" Click="@(() => _form = null)" />
+                                </div>
+                            </RadzenTemplateForm>
+                        }
+                    </RadzenCard>
+                </RadzenTabsItem>
+                <RadzenTabsItem Text="Revisiones" Icon="build">
+                    <RadzenCard class="mm-panel">
+                        <div class="mm-vacio">
+                            <RadzenIcon Icon="build" aria-hidden="true" />
+                            <strong>Todavía no hay revisiones</strong>
+                            <p>Cuando se haga la primera, aparecerá aquí con su fecha y su resultado.</p>
+                        </div>
+                    </RadzenCard>
+                </RadzenTabsItem>
+                <RadzenTabsItem Text="Documentos" Icon="description">
+                    <RadzenCard class="mm-panel">
+                        <div class="mm-vacio">
+                            <RadzenIcon Icon="description" aria-hidden="true" />
+                            <strong>Todavía no hay documentos</strong>
+                            <p>Aquí se guardan la factura y la garantía.</p>
+                        </div>
+                    </RadzenCard>
+                </RadzenTabsItem>
+            </Tabs>
+        </RadzenTabs>
+    }
+</div>
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private Equipo? _equipo;
+    private Equipo? _form; // Con valor, la ficha está en edición.
+    private bool _guardando;
+
+    protected override void OnParametersSet()
+    {
+        _equipo = EquiposDemo.Todos.Find(e => e.Id == Id);
+        _form = null;
+    }
+
+    private async Task Guardar(Equipo datos)
+    {
+        _guardando = true;
+        await Task.Delay(600); // Simula la espera del servidor.
+        EquiposDemo.Todos[EquiposDemo.Todos.FindIndex(e => e.Id == Id)] = datos;
+        (_equipo, _form, _guardando) = (datos, null, false);
+        Avisos.Notify(NotificationSeverity.Success, "Cambios guardados", $"{datos.Codigo} está al día.");
+    }
+
+    private static RenderFragment Dato(string etiqueta, string? valor, string? clase = null) =>
+        @<div class="@clase"><dt>@etiqueta</dt><dd>@(string.IsNullOrWhiteSpace(valor) ? "—" : valor)</dd></div>;
+}

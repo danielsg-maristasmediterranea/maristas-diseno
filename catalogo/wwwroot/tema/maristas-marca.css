@@ -1,0 +1,99 @@
+/* Marca Maristas Mediterránea: colores, letra, espacios, esquinas y sombras.
+   Sirve para cualquier web, use Radzen o no. Nunca escribas estos valores a mano: usa la variable. */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap");
+
+:root {
+    /* Azul: color principal. Botones, enlaces, foco, elemento activo. */
+    --mm-azul: #213D86;
+    --mm-azul-claro: #3A57A3;
+    --mm-azul-oscuro: #14275A;
+    --mm-azul-suave: #EEF2FA;
+
+    /* Magenta: acento. Llamada principal en web pública; detalles pequeños en gestión. */
+    --mm-magenta: #C71784;
+    --mm-magenta-claro: #D12F94;
+    --mm-magenta-oscuro: #A3106B;
+    /* Rosa: solo decoración. Sobre blanco da 3,05 y no vale para texto normal. */
+    --mm-rosa: #E06CA8;
+    --mm-rosa-suave: #FBEFF6;
+
+    /* Textos */
+    --mm-titulo: #0F1B3D;
+    --mm-texto: #3B4560;
+    /* Solo sobre blanco: sobre fondos suaves baja de 4,5. */
+    --mm-texto-secundario: #6B7390;
+    /* Sobre fondos suaves y en gestión. */
+    --mm-texto-secundario-fuerte: #5A6280;
+
+    /* Fondos y líneas */
+    --mm-fondo: #FFFFFF;
+    --mm-fondo-suave: #F7F8FB;
+    --mm-linea: #E3E7F0;
+    --mm-linea-fuerte: #D3D9E6;
+    --mm-gris: #B4BCCF;
+    /* Borde de campos: llega a 3:1 sobre blanco. */
+    --mm-borde-campo: #7F88A3;
+
+    /* Estados: color pleno (con texto blanco), oscuro (texto) y suave (fondo). */
+    --mm-exito: #1B7A43;
+    --mm-exito-oscuro: #14602F;
+    --mm-exito-suave: #E8F5EC;
+    --mm-aviso: #B45309;
+    --mm-aviso-oscuro: #8A4306;
+    --mm-aviso-suave: #FEF3E2;
+    --mm-error: #C0261C;
+    --mm-error-oscuro: #96190F;
+    --mm-error-suave: #FDEDEC;
+    --mm-info: #0B6E99;
+    --mm-info-oscuro: #07506F;
+    --mm-info-suave: #E6F3F8;
+
+    --mm-letra: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    /* Espacios: múltiplos de 4 px */
+    --mm-espacio-1: .25rem;
+    --mm-espacio-2: .5rem;
+    --mm-espacio-3: .75rem;
+    --mm-espacio-4: 1rem;
+    --mm-espacio-6: 1.5rem;
+    --mm-espacio-8: 2rem;
+    --mm-espacio-12: 3rem;
+
+    /* Esquinas */
+    --mm-radio-s: 10px;
+    --mm-radio-m: 16px;
+    --mm-radio-l: 24px;
+    --mm-radio-pildora: 999px;
+
+    --mm-sombra-s: 0 1px 2px rgba(15, 27, 61, .06), 0 1px 3px rgba(15, 27, 61, .08);
+    --mm-sombra-m: 0 10px 30px -12px rgba(15, 27, 61, .18);
+}
+
+/* Variante de gestión: la de partida. Compacta, para tablas y formularios. */
+:root,
+[data-variante="gestion"] {
+    --mm-titulo-1: clamp(1.5rem, 1.25rem + 1.2vw, 2rem);
+    --mm-titulo-2: 1.25rem;
+    --mm-titulo-3: 1.0625rem;
+    --mm-titulo-interlineado: 1.2;
+    --mm-titulo-peso: 700;
+    --mm-cuerpo: 1rem;
+    --mm-cuerpo-interlineado: 1.5;
+    --mm-seccion: 1.5rem;
+    --mm-ancho: 90rem;
+    --mm-radio-tarjeta: var(--mm-radio-m);
+}
+
+/* Variante de web pública: títulos grandes y mucho aire. Se activa con <html data-variante="publica">. */
+[data-variante="publica"] {
+    --mm-titulo-1: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+    --mm-titulo-2: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+    --mm-titulo-3: 1.25rem;
+    --mm-titulo-interlineado: 1.15;
+    --mm-titulo-peso: 800;
+    --mm-cuerpo: 1.0625rem;
+    --mm-cuerpo-interlineado: 1.65;
+    --mm-seccion: clamp(4rem, 8vw, 6.5rem);
+    --mm-ancho: 75rem;
+    --mm-radio-tarjeta: var(--mm-radio-l);
+}

@@ -1,0 +1,56 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject NavigationManager Navegacion
+@inject IJSRuntime JS
+
+<RadzenLayout>
+    <RadzenHeader>
+        <div class="cat-cabecera">
+            <RadzenSidebarToggle Click="@(() => _menuAbierto = !_menuAbierto)" ToggleAriaLabel="Abrir o cerrar el menú" />
+            <a class="cat-marca" href="">
+                <img src="tema/logos/logo_horizontal.png" width="115" height="45" alt="Maristas Provincia Mediterránea, inicio" />
+                <span>Manual de diseño</span>
+            </a>
+        </div>
+    </RadzenHeader>
+    <RadzenSidebar class="mm-menu" @bind-Expanded="_menuAbierto">
+        <RadzenPanelMenu Match="NavLinkMatch.All" AriaLabel="Menú del catálogo">
+            <RadzenPanelMenuItem Text="Inicio" Icon="home" Path="./" />
+            <RadzenPanelMenuItem Text="Marca" Icon="palette" Path="marca" />
+            <RadzenPanelMenuItem Text="Componentes" Icon="widgets" Expanded="true">
+                @foreach (var p in PaginasComponentes.Todas)
+                {
+                    <RadzenPanelMenuItem @key="p.Ruta" Text="@p.Texto" Path="@p.Ruta" />
+                }
+            </RadzenPanelMenuItem>
+            <RadzenPanelMenuItem Text="Páginas modelo" Icon="web" Expanded="true">
+                <RadzenPanelMenuItem Text="Listado" Path="modelos/equipos" />
+                <RadzenPanelMenuItem Text="Ficha" Path="modelos/equipos/1" />
+            </RadzenPanelMenuItem>
+        </RadzenPanelMenu>
+    </RadzenSidebar>
+    <RadzenBody Style="padding: 0;">
+        <main class="cat-cuerpo">
+            @Body
+            <footer class="cat-pie">© @DateTime.Today.Year Maristas Mediterránea</footer>
+        </main>
+    </RadzenBody>
+</RadzenLayout>
+
+<RadzenComponents />
+
+@code {
+    private bool _menuAbierto = true;
+
+    protected override void OnInitialized() => Navegacion.LocationChanged += AlNavegar;
+
+    // En pantallas estrechas el menú tapa el contenido: se cierra al elegir una página.
+    private async void AlNavegar(object? sender, LocationChangedEventArgs e)
+    {
+        if (!await JS.InvokeAsync<bool>("pantallaEstrecha")) return;
+        _menuAbierto = false;
+        StateHasChanged();
+    }
+
+    public void Dispose() => Navegacion.LocationChanged -= AlNavegar;
+}

@@ -1,0 +1,22 @@
+@page "/componentes/pestanas"
+
+<PaginaComponente Titulo="Pestañas"
+                  Entrada="Separan partes de un mismo registro. Van en una sola línea y, si no caben, se desplazan."
+                  Si="@Si" No="@No">
+    <Ejemplo Titulo="Pestañas de una ficha" Tipo="typeof(PestanasFicha)" />
+</PaginaComponente>
+
+@code {
+    private static readonly string[] Si =
+    [
+        "En fichas con mucho contenido que no hace falta ver a la vez.",
+        "Con nombres de una o dos palabras.",
+    ];
+
+    private static readonly string[] No =
+    [
+        "Para pasos que van en orden.",
+        "Para ir a otras páginas: usa el menú o enlaces.",
+        "No escondas en una pestaña un error o un dato obligatorio sin avisar.",
+    ];
+}

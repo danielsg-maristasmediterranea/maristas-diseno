@@ -1,0 +1,39 @@
+<RadzenTemplateForm TItem="Solicitud" Data="@_datos" Submit="@(_ => _enviado = true)">
+    <div class="mm-formulario">
+        <RadzenFormField Text="Nombre del equipo *" Component="CampoNombre" Variant="Variant.Outlined">
+            <ChildContent><RadzenTextBox Name="CampoNombre" @bind-Value="_datos.Nombre" MaxLength="80" /></ChildContent>
+            <Helper><RadzenRequiredValidator Component="CampoNombre" Text="Escribe el nombre del equipo." /></Helper>
+        </RadzenFormField>
+        <RadzenFormField Text="Precio (€)" Component="CampoPrecio" Variant="Variant.Outlined">
+            <RadzenNumeric Name="CampoPrecio" @bind-Value="_datos.Precio" Format="N2" Min="0" ShowUpDown="false" />
+        </RadzenFormField>
+        <RadzenFormField Text="Número de serie" Component="CampoSerie" Variant="Variant.Outlined">
+            <ChildContent><RadzenTextBox Name="CampoSerie" @bind-Value="_datos.Serie" /></ChildContent>
+            <Helper><RadzenText TextStyle="TextStyle.Caption">Está en la pegatina de la base.</RadzenText></Helper>
+        </RadzenFormField>
+        <RadzenFormField Text="Observaciones" Component="CampoObservaciones" Variant="Variant.Outlined" class="mm-completo">
+            <RadzenTextArea Name="CampoObservaciones" @bind-Value="_datos.Observaciones" Rows="3" />
+        </RadzenFormField>
+    </div>
+    <div class="mm-pie-formulario">
+        <RadzenButton ButtonType="ButtonType.Submit" Text="Guardar cambios" Icon="save" />
+        <RadzenButton Text="Cancelar" ButtonStyle="ButtonStyle.Base" Variant="Variant.Outlined" Click="@(() => { _datos = new(); _enviado = false; })" />
+    </div>
+    @if (_enviado)
+    {
+        <RadzenAlert AlertStyle="AlertStyle.Success" Shade="Shade.Lighter" Variant="Variant.Flat" AllowClose="false">Datos correctos.</RadzenAlert>
+    }
+</RadzenTemplateForm>
+
+@code {
+    private Solicitud _datos = new();
+    private bool _enviado;
+
+    private class Solicitud
+    {
+        public string? Nombre { get; set; }
+        public decimal? Precio { get; set; }
+        public string? Serie { get; set; }
+        public string? Observaciones { get; set; }
+    }
+}

@@ -1,0 +1,24 @@
+@page "/componentes/campos"
+
+<PaginaComponente Titulo="Campos de formulario"
+                  Entrada="Cada campo lleva su etiqueta dentro de un RadzenFormField con borde. La ayuda y los errores van debajo."
+                  Si="@Si" No="@No">
+    <Ejemplo Titulo="Formulario con validación" Nota="Deja vacío el nombre y pulsa «Guardar cambios» para ver el error." Tipo="typeof(CamposFormulario)" />
+    <Ejemplo Titulo="Buscador" Nota="Con la etiqueta fija, el texto de ayuda se ve desde el principio." Tipo="typeof(CampoBuscador)" />
+</PaginaComponente>
+
+@code {
+    private static readonly string[] Si =
+    [
+        "Para que la persona escriba o cambie un dato.",
+        "Con un asterisco en la etiqueta si es obligatorio.",
+        "Con un error que diga cómo arreglarlo: «Escribe el nombre del equipo.»",
+    ];
+
+    private static readonly string[] No =
+    [
+        "Para enseñar datos en modo consulta: usa pares etiqueta-valor, no campos desactivados.",
+        "No uses el texto de ayuda interior (Placeholder) como etiqueta: desaparece al escribir.",
+        "No uses @bind-Value:event=oninput: en Radzen 9 rompe la página. Usa Immediate=true.",
+    ];
+}

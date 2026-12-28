@@ -1,0 +1,26 @@
+<div class="cat-pila">
+    <div class="mm-opcion">
+        <RadzenCheckBox Name="CasillaGarantia" @bind-Value="_garantia" />
+        <RadzenLabel Component="CasillaGarantia" Text="Está en garantía" />
+    </div>
+    <div class="mm-opcion">
+        <RadzenSwitch Name="InterruptorAvisos" @bind-Value="_avisos" />
+        <RadzenLabel Component="InterruptorAvisos" Text="Recibir avisos de revisión" />
+    </div>
+    <fieldset style="border: 0; margin: 0; padding: 0;">
+        <legend style="margin-block-end: .5rem; font-weight: 600;">Destino</legend>
+        <RadzenRadioButtonList @bind-Value="_destino" TValue="string" Orientation="Orientation.Horizontal" Wrap="FlexWrap.Wrap" Gap="1.25rem">
+            <Items>
+                <RadzenRadioButtonListItem TValue="string" Text="Aula" Value="@("aula")" />
+                <RadzenRadioButtonListItem TValue="string" Text="Despacho" Value="@("despacho")" />
+                <RadzenRadioButtonListItem TValue="string" Text="Almacén" Value="@("almacen")" />
+            </Items>
+        </RadzenRadioButtonList>
+    </fieldset>
+</div>
+
+@code {
+    private bool _garantia = true;
+    private bool _avisos = true;
+    private string _destino = "aula";
+}

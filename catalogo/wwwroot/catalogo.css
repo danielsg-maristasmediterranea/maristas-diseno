@@ -1,0 +1,70 @@
+/* Estilos propios del catálogo. No forman parte del tema: no los copies a otras aplicaciones. */
+.cat-arranque { padding: 3rem 1rem; color: var(--mm-texto); font-family: var(--mm-letra); text-align: center; }
+
+#blazor-error-ui { display: none; position: fixed; inset: auto 0 0; z-index: 1000; padding: .75rem 1rem; background: var(--mm-error-suave); color: var(--mm-error-oscuro); font-family: var(--mm-letra); }
+
+.cat-cabecera { display: flex; align-items: center; gap: .5rem; min-height: 4rem; padding-inline: .5rem 1rem; }
+.cat-marca { display: flex; align-items: center; gap: .75rem; font-weight: 700; }
+.cat-marca img { height: 45px; width: auto; }
+.cat-marca span { padding-inline-start: .75rem; border-inline-start: 1px solid var(--mm-linea-fuerte); }
+
+.cat-cuerpo { padding: clamp(1rem, 3vw, 2rem); }
+.cat-pie { max-width: var(--mm-ancho); margin: 3rem auto 0; color: var(--mm-texto-secundario-fuerte); font-size: .8125rem; }
+
+.cat-entrada { max-width: 46rem; margin: 0; font-size: 1.0625rem; }
+.mm-pagina > h2 { margin: 1.25rem 0 0; color: var(--mm-titulo); font-size: var(--mm-titulo-2); font-weight: 700; letter-spacing: -.02em; }
+.cat-ejemplo > header h3, .cat-variante h3 { margin: 0; color: var(--mm-titulo); font-size: var(--mm-titulo-3); font-weight: 700; }
+.mm-pagina > p, .mm-cabecera p, .cat-pila p, .cat-variante p { margin-block: 0; }
+.cat-nota { color: var(--mm-texto-secundario-fuerte); font-size: .875rem; }
+.cat-pila { overflow-wrap: anywhere; display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+
+.cat-uso { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+.cat-uso ul { margin: .5rem 0 0; padding-inline-start: 1.125rem; }
+.cat-uso li + li { margin-block-start: .375rem; }
+.cat-uso h2 { color: var(--mm-titulo); font-weight: 700; display: flex; align-items: center; gap: .5rem; margin: 0; font-size: 1rem; letter-spacing: 0; }
+.cat-si .rzi { color: var(--mm-exito); }
+.cat-no .rzi { color: var(--mm-error); }
+
+.cat-ejemplo { padding: 0; overflow: clip; }
+.cat-ejemplo > header { padding: 1rem 1.25rem 0; }
+.cat-ejemplo > header p { margin-block: .25rem 0; color: var(--mm-texto-secundario-fuerte); font-size: .875rem; }
+.cat-vivo { padding: 1.25rem; }
+.cat-barra { display: flex; flex-wrap: wrap; gap: .25rem; border-block-start: 1px solid var(--mm-linea); padding: .5rem .75rem; background: var(--mm-fondo-suave); }
+.cat-codigo { margin: 0; max-height: 26rem; overflow: auto; padding: 1rem 1.25rem; background: var(--mm-azul-oscuro); color: #fff; font: .8125rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 4; }
+.cat-codigo:focus-visible { outline: 2px solid var(--mm-azul); outline-offset: 2px; }
+.mm-pagina :not(pre) > code { border-radius: 4px; padding: .1em .3em; background: var(--mm-azul-suave); color: var(--mm-azul); font-size: .875em; overflow-wrap: anywhere; }
+
+.cat-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.cat-enlace { display: grid; align-content: start; gap: .25rem; height: 100%; box-sizing: border-box; color: var(--mm-texto); text-decoration: none; }
+.cat-enlace strong { color: var(--mm-azul); }
+.cat-enlace:hover { border-color: var(--mm-azul); }
+.cat-enlace:focus-visible { outline: 2px solid var(--mm-azul); outline-offset: 2px; }
+
+.cat-colores { grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); }
+.cat-color { padding: 0; overflow: clip; }
+.cat-color > div:first-child { height: 4rem; border-block-end: 1px solid var(--mm-linea); }
+.cat-color > div:last-child { display: grid; gap: .125rem; padding: .75rem; font-size: .8125rem; }
+.cat-color strong { color: var(--mm-titulo); overflow-wrap: anywhere; }
+
+.cat-logos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem; }
+.cat-logos figure { display: grid; grid-template-rows: 9rem auto; margin: 0; }
+.cat-logos figure > div { display: grid; place-items: center; }
+.cat-logos img { max-width: 100%; max-height: 8rem; }
+.cat-logos figcaption { font-size: .8125rem; }
+
+.cat-tabla { overflow-x: auto; }
+.cat-tabla table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+.cat-tabla th { color: var(--mm-titulo); text-align: start; }
+.cat-tabla th, .cat-tabla td { padding: .5rem .75rem .5rem 0; border-block-end: 1px solid var(--mm-linea); vertical-align: top; }
+
+.cat-muestra { display: grid; place-items: end start; box-sizing: border-box; height: 6rem; padding: .75rem; background: var(--mm-fondo); font-size: .8125rem; }
+.cat-variante { display: grid; align-content: start; gap: .75rem; }
+.cat-variante .t1 { color: var(--mm-titulo); font-size: var(--mm-titulo-1); font-weight: var(--mm-titulo-peso); line-height: var(--mm-titulo-interlineado); letter-spacing: -.02em; }
+.cat-variante .t2 { color: var(--mm-titulo); font-size: var(--mm-titulo-2); font-weight: var(--mm-titulo-peso); line-height: var(--mm-titulo-interlineado); }
+.cat-variante .cuerpo { font-size: var(--mm-cuerpo); line-height: var(--mm-cuerpo-interlineado); }
+.cat-variante .cta { justify-self: start; border-radius: var(--mm-radio-pildora); padding: .75rem 1.25rem; background: var(--mm-magenta); color: #fff; font-weight: 700; }
+
+@media (max-width: 480px) {
+    .cat-marca span { display: none; }
+    .cat-vivo { padding: 1rem; }
+}

@@ -1,0 +1,27 @@
+<RadzenDataGrid class="mm-tabla" Data="@_equipos" TItem="Equipo" AllowSorting="true" AllowPaging="true" PageSize="5"
+                Density="Density.Compact" GridLines="DataGridGridLines.Horizontal" Responsive="false"
+                ShowPagingSummary="true" PagerHorizontalAlign="HorizontalAlign.Left" PagingSummaryFormat="Página {0} de {1} · {2} equipos"
+                EmptyText="No hay equipos con estos filtros.">
+    <Columns>
+        <RadzenDataGridColumn Property="Codigo" Title="Equipo" Frozen="true" Width="clamp(8.5rem, 40cqi, 14rem)">
+            <Template Context="e">
+                <div class="mm-celda">
+                    <strong>@e.Codigo</strong>
+                    <div>@e.Nombre</div>
+                    <div class="mm-secundario">@e.Tipo</div>
+                </div>
+            </Template>
+        </RadzenDataGridColumn>
+        <RadzenDataGridColumn Property="Centro" Title="Centro" MinWidth="9rem" />
+        <RadzenDataGridColumn Property="ProximaRevision" Title="Revisión" FormatString="{0:dd/MM/yyyy}" MinWidth="8rem" />
+        <RadzenDataGridColumn Title="Acciones" Width="6rem" Sortable="false" TextAlign="TextAlign.Center">
+            <Template Context="e">
+                <RadzenButton Text="Ver" Variant="Variant.Text" Size="ButtonSize.Small" aria-label="@($"Ver {e.Codigo}")" />
+            </Template>
+        </RadzenDataGridColumn>
+    </Columns>
+</RadzenDataGrid>
+
+@code {
+    private readonly List<Equipo> _equipos = EquiposDemo.Todos;
+}

@@ -1,0 +1,23 @@
+@page "/componentes/alertas"
+
+<PaginaComponente Titulo="Alertas"
+                  Entrada="Dicen qué ha pasado y qué se puede hacer. La alerta se queda en la página; la notificación desaparece sola."
+                  Si="@Si" No="@No">
+    <Ejemplo Titulo="Alerta en la página" Tipo="typeof(AlertasMensajes)" />
+    <Ejemplo Titulo="Notificación" Nota="Para confirmar que algo ha salido bien." Tipo="typeof(AlertasNotificacion)" />
+</PaginaComponente>
+
+@code {
+    private static readonly string[] Si =
+    [
+        "Alerta: errores, falta de permisos y avisos que hay que leer.",
+        "Notificación: confirmar una acción que ha terminado bien.",
+    ];
+
+    private static readonly string[] No =
+    [
+        "No enseñes mensajes técnicos ni códigos de error.",
+        "No des un error importante solo con una notificación: desaparece.",
+        "No uses una alerta para el error de un campo: va debajo del campo.",
+    ];
+}

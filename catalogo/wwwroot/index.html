@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" data-variante="gestion">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diseño Maristas Mediterránea</title>
+    <base href="/" />
+    <link rel="preload" id="webassembly" />
+    <link rel="icon" type="image/png" href="tema/logos/logo_maristas.png" />
+    <link rel="stylesheet" href="_content/Radzen.Blazor/css/material-base.css" />
+    <link rel="stylesheet" href="tema/maristas-marca.css" />
+    <link rel="stylesheet" href="tema/maristas-radzen.css" />
+    <link rel="stylesheet" href="tema/maristas-patrones.css" />
+    <link rel="stylesheet" href="catalogo.css" />
+    <script type="importmap"></script>
+</head>
+
+<body>
+    <div id="app">
+        <p class="cat-arranque">Cargando el catálogo…</p>
+    </div>
+
+    <div id="blazor-error-ui">
+        Se ha producido un error. <a href=".">Recargar la página</a>
+    </div>
+    <script src="_content/Radzen.Blazor/Radzen.Blazor.min.js"></script>
+    <script src="_framework/blazor.webassembly#[.{fingerprint}].js" autostart="false"></script>
+    <script>
+        window.pantallaEstrecha = () => matchMedia("(max-width: 768px)").matches;
+        // Fechas y números en español, sea cual sea el idioma del navegador.
+        Blazor.start({ applicationCulture: "es-ES" });
+    </script>
+</body>
+
+</html>

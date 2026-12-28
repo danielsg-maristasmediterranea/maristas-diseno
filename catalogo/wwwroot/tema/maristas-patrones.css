@@ -1,0 +1,158 @@
+/* Patrones de página para gestión: cabecera, panel, filtros, tabla, lectura, formulario y estado vacío.
+   Se adaptan al ancho del contenido (no al de la ventana), así que funcionan con el menú abierto o cerrado. */
+.mm-pagina {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    max-width: var(--mm-ancho);
+    margin-inline: auto;
+}
+
+/* Cabecera: ruta encima, título a la izquierda y acciones a la derecha */
+.mm-cabecera { display: grid; gap: .5rem; min-width: 0; }
+
+.mm-titular,
+.mm-resultados {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .625rem 1rem;
+}
+
+.mm-titulo { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; min-width: 0; }
+
+.mm-pagina h1 {
+    margin: 0;
+    color: var(--mm-titulo);
+    font-size: var(--mm-titulo-1);
+    font-weight: var(--mm-titulo-peso);
+    line-height: var(--mm-titulo-interlineado);
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
+}
+
+.mm-pagina h1:focus { outline: none; }
+
+.mm-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; min-width: 0; }
+
+.mm-ruta-movil { display: none; width: fit-content; align-items: center; min-height: 2rem; color: var(--mm-azul); font-size: .875rem; font-weight: 600; text-decoration: none; }
+
+.mm-solo-movil { display: none; }
+/* El menú «⋯» es un solo botón: se oculta la flecha del botón dividido. */
+.mm-solo-movil .rz-splitbutton-menubutton { display: none; }
+.mm-solo-movil .rz-splitbutton .rz-button:first-child { border-radius: var(--mm-radio-pildora); }
+
+.mm-panel {
+    min-width: 0;
+    border: 1px solid var(--mm-linea);
+    border-radius: var(--mm-radio-tarjeta);
+    padding: clamp(.875rem, 2cqi, 1.25rem);
+    background: var(--mm-fondo);
+    box-shadow: none;
+}
+
+/* Filtros */
+.mm-filtros { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; align-items: center; }
+.mm-filtros[hidden] { display: none; }
+.mm-filtros + .mm-filtros { margin-block-start: .75rem; }
+.mm-filtros .rz-form-field { width: 100%; min-width: 0; }
+/* El margen iguala el que RadzenFormField reserva encima para su etiqueta. */
+.mm-filtros > .rz-button { justify-self: start; margin-block-start: .5rem; }
+
+.mm-filtros-aplicados { display: flex; flex-wrap: wrap; gap: .375rem; margin: .75rem 0 0; padding: 0; list-style: none; }
+
+.mm-filtro {
+    display: inline-flex;
+    gap: .375rem;
+    align-items: center;
+    max-width: 100%;
+    border: 0;
+    border-radius: var(--mm-radio-pildora);
+    padding: .3125rem .75rem;
+    background: var(--mm-azul-suave);
+    color: var(--mm-azul);
+    font: 600 .8125rem/1.3 var(--mm-letra);
+    text-align: start;
+    cursor: pointer;
+}
+
+.mm-filtro:hover { text-decoration: underline; }
+.mm-filtro:focus-visible { outline: 2px solid var(--mm-azul); outline-offset: 2px; }
+.mm-filtro .rzi { flex: none; font-size: 1rem; }
+
+.mm-resultados { margin-block: .875rem .5rem; }
+.mm-resultados p { margin: 0; color: var(--mm-texto-secundario-fuerte); font-size: .875rem; font-weight: 600; }
+
+/* Tabla: el desplazamiento horizontal queda dentro */
+.mm-tabla { min-width: 0; }
+.mm-tabla .rz-data-grid-data { max-width: 100%; }
+.mm-tabla .rz-grid-table thead th .rz-column-title-content { white-space: normal; }
+.mm-tabla .rz-pager { flex-wrap: wrap; }
+.mm-tabla.rz-density-compact { --rz-grid-cell-padding: .5rem .625rem; --rz-grid-cell-line-height: 1.375; --rz-grid-header-cell-padding: .5rem 0; --rz-grid-header-title-padding-inline: .625rem 0; }
+.mm-celda { white-space: normal; overflow-wrap: anywhere; }
+.mm-celda strong { color: var(--mm-titulo); font-weight: 700; }
+.mm-secundario { color: var(--mm-texto-secundario-fuerte); font-size: .8125rem; }
+
+/* Lectura: pares etiqueta-valor, sin campos desactivados */
+.mm-lectura { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 1rem 1.5rem; margin: 0; }
+.mm-lectura > div { min-width: 0; }
+.mm-lectura dt { color: var(--mm-texto-secundario-fuerte); font-size: .8125rem; }
+.mm-lectura dd { margin: .125rem 0 0; color: var(--mm-titulo); font-weight: 500; overflow-wrap: anywhere; }
+.mm-lectura .mm-completo { grid-column: 1 / -1; }
+
+.mm-seccion { margin: 1.75rem 0 .75rem; color: var(--mm-titulo); font-size: var(--mm-titulo-3); font-weight: 700; line-height: 1.3; }
+.mm-seccion:first-child { margin-block-start: 0; }
+
+/* Formulario */
+.mm-formulario { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem 1rem; align-items: start; }
+.mm-formulario .rz-form-field { width: 100%; min-width: 0; }
+.mm-pie-formulario { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: 1.25rem; }
+
+/* Opción con su etiqueta al lado: casilla, interruptor */
+.mm-opcion { display: flex; align-items: center; gap: .625rem; min-height: 2.5rem; }
+
+/* Estado vacío y de carga */
+.mm-vacio { display: grid; justify-items: center; gap: .5rem; padding: 2.5rem 1rem; text-align: center; white-space: normal; }
+.mm-vacio > .rzi { color: var(--mm-azul); background: var(--mm-azul-suave); border-radius: var(--mm-radio-m); width: 3rem; height: 3rem; line-height: 3rem; font-size: 1.5rem; }
+.mm-vacio strong { color: var(--mm-titulo); font-size: 1rem; }
+.mm-vacio p { margin: 0 0 .5rem; max-width: 28rem; color: var(--mm-texto-secundario-fuerte); }
+.mm-cargando { display: flex; align-items: center; justify-content: center; gap: .75rem; padding: 2.5rem 1rem; color: var(--mm-texto-secundario-fuerte); }
+
+@container (min-width: 25rem) {
+    .mm-filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mm-filtros > .mm-buscador { grid-column: 1 / -1; }
+}
+
+@container (min-width: 34rem) {
+    .mm-formulario { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mm-formulario > .mm-completo { grid-column: 1 / -1; }
+}
+
+@container (min-width: 45rem) {
+    .mm-filtros-principales { grid-template-columns: minmax(0, 2.25fr) minmax(8rem, 1fr) minmax(8rem, 1fr) auto; }
+    .mm-filtros-principales > .mm-buscador { grid-column: auto; }
+    .mm-filtros-extra { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@container (min-width: 60rem) {
+    .mm-formulario { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@container (max-width: 34rem) {
+    .mm-cabecera .rz-breadcrumb { display: none; }
+    .mm-ruta-movil { display: inline-flex; }
+    .mm-solo-escritorio { display: none; }
+    .mm-solo-movil { display: inline-flex; }
+}
+
+@media (pointer: coarse) {
+    .mm-filtro, .mm-ruta-movil { min-height: 2.75rem; }
+}
+
+/* Menú lateral (<RadzenSidebar class="mm-menu">): en móvil se abre por encima del contenido, sin estrecharlo */
+@media (max-width: 768px) {
+    .rz-layout > .mm-menu.rz-sidebar-expanded { z-index: 2; box-shadow: var(--mm-sombra-m); }
+    .rz-layout:has(> .mm-menu.rz-sidebar-expanded) > .rz-body { grid-column: 1 / -1; }
+}
