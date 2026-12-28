@@ -111,48 +111,32 @@
                                 ShowPagingSummary="true" PagerHorizontalAlign="HorizontalAlign.Left" PagingSummaryFormat="Página {0} de {1}"
                                 RowClick="@(a => Abrir(a.Data!.Id))">
                     <Columns>
-                        <RadzenDataGridColumn Property="Codigo" Title="Equipo" Frozen="true" Width="clamp(8.5rem, 40cqi, 15rem)">
+                        <RadzenDataGridColumn Property="Codigo" Title="Equipo">
                             <Template Context="e">
                                 <div class="mm-celda">
                                     <a href="@($"modelos/equipos/{e.Id}")" @onclick:stopPropagation="true">@e.Codigo</a>
                                     <div>@e.Nombre</div>
+                                    @* Datos de las columnas que se ocultan cuando no hay sitio. *@
+                                    <div class="mm-plegado">
+                                        <span class="mm-dato-media">@e.Centro</span>
+                                        <span class="mm-dato-amplia">@(e.Ubicacion ?? "Sin ubicación")</span>
+                                        <span class="mm-dato-media">@Estado(e)</span>
+                                        <span class="mm-dato-media">Revisión: @Revision(e)</span>
+                                    </div>
                                 </div>
                             </Template>
                         </RadzenDataGridColumn>
-                        <RadzenDataGridColumn Property="Centro" Title="Centro y ubicación" MinWidth="10rem">
-                            <Template Context="e">
-                                <div class="mm-celda">
-                                    <div>@e.Centro</div>
-                                    <div class="mm-secundario">@(e.Ubicacion ?? "Sin ubicación")</div>
-                                </div>
-                            </Template>
+                        <RadzenDataGridColumn Property="Centro" Title="Centro" Width="10rem" CssClass="mm-col-media" HeaderCssClass="mm-col-media">
+                            <Template Context="e"><div class="mm-celda">@e.Centro</div></Template>
                         </RadzenDataGridColumn>
-                        <RadzenDataGridColumn Property="Estado" Title="Estado" MinWidth="8rem">
-                            <Template Context="e">
-                                @if (EstadosVista.Excepcion(e.Estado) is { } estilo)
-                                {
-                                    <RadzenBadge Text="@e.Estado" BadgeStyle="@estilo" Shade="Shade.Lighter" />
-                                }
-                                else
-                                {
-                                    @e.Estado
-                                }
-                            </Template>
+                        <RadzenDataGridColumn Property="Ubicacion" Title="Ubicación" Width="10rem" CssClass="mm-col-amplia" HeaderCssClass="mm-col-amplia">
+                            <Template Context="e"><div class="mm-celda">@(e.Ubicacion ?? "—")</div></Template>
                         </RadzenDataGridColumn>
-                        <RadzenDataGridColumn Property="ProximaRevision" Title="Próxima revisión" MinWidth="9rem">
-                            <Template Context="e">
-                                <div class="mm-celda">
-                                    <div>@(e.ProximaRevision?.ToString("dd/MM/yyyy") ?? "—")</div>
-                                    @if (e.ProximaRevision < DateTime.Today)
-                                    {
-                                        <RadzenBadge Text="Vencida" BadgeStyle="BadgeStyle.Danger" Shade="Shade.Lighter" />
-                                    }
-                                    else if (e.ProximaRevision <= DateTime.Today.AddDays(30))
-                                    {
-                                        <RadzenBadge Text="Pronto" BadgeStyle="BadgeStyle.Warning" Shade="Shade.Lighter" />
-                                    }
-                                </div>
-                            </Template>
+                        <RadzenDataGridColumn Property="Estado" Title="Estado" Width="8rem" CssClass="mm-col-media" HeaderCssClass="mm-col-media">
+                            <Template Context="e">@Estado(e)</Template>
+                        </RadzenDataGridColumn>
+                        <RadzenDataGridColumn Property="ProximaRevision" Title="Próxima revisión" Width="9.5rem" CssClass="mm-col-media" HeaderCssClass="mm-col-media">
+                            <Template Context="e"><div class="mm-celda">@Revision(e)</div></Template>
                         </RadzenDataGridColumn>
                     </Columns>
                 </RadzenDataGrid>
@@ -207,6 +191,25 @@
         (F.Texto, F.Estado, F.Tipo, F.Centro, F.RevisionAntesDe) = (null, null, null, null, null);
         Filtrar();
     }
+
+    private RenderFragment Estado(Equipo e) => @<text>@if (EstadosVista.Excepcion(e.Estado) is { } estilo)
+        {
+            <RadzenBadge Text="@e.Estado" BadgeStyle="@estilo" Shade="Shade.Lighter" />
+        }
+        else
+        {
+            @e.Estado
+        }</text>;
+
+    private RenderFragment Revision(Equipo e) => @<text>@(e.ProximaRevision?.ToString("dd/MM/yyyy") ?? "—")
+        @if (e.ProximaRevision < DateTime.Today)
+        {
+            <RadzenBadge Text="Vencida" BadgeStyle="BadgeStyle.Danger" Shade="Shade.Lighter" />
+        }
+        else if (e.ProximaRevision <= DateTime.Today.AddDays(30))
+        {
+            <RadzenBadge Text="Pronto" BadgeStyle="BadgeStyle.Warning" Shade="Shade.Lighter" />
+        }</text>;
 
     private void Abrir(int id) => Navegacion.NavigateTo($"modelos/equipos/{id}");
 

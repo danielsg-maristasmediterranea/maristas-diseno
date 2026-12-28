@@ -6,16 +6,20 @@
                 EmptyText="No hay equipos con estos filtros."
                 RowClick="@(a => Navegacion.NavigateTo($"modelos/equipos/{a.Data!.Id}"))">
     <Columns>
-        <RadzenDataGridColumn Property="Codigo" Title="Equipo" Frozen="true" Width="clamp(8.5rem, 40cqi, 14rem)">
+        <RadzenDataGridColumn Property="Codigo" Title="Equipo">
             <Template Context="e">
                 <div class="mm-celda">
                     <a href="@($"modelos/equipos/{e.Id}")" @onclick:stopPropagation="true">@e.Codigo</a>
                     <div>@e.Nombre</div>
+                    <div class="mm-plegado">
+                        <span class="mm-dato-media">@e.Centro</span>
+                        <span class="mm-dato-media">Revisión: @(e.ProximaRevision?.ToString("dd/MM/yyyy") ?? "—")</span>
+                    </div>
                 </div>
             </Template>
         </RadzenDataGridColumn>
-        <RadzenDataGridColumn Property="Centro" Title="Centro" MinWidth="9rem" />
-        <RadzenDataGridColumn Property="ProximaRevision" Title="Revisión" FormatString="{0:dd/MM/yyyy}" MinWidth="8rem" />
+        <RadzenDataGridColumn Property="Centro" Title="Centro" Width="10rem" CssClass="mm-col-media" HeaderCssClass="mm-col-media" />
+        <RadzenDataGridColumn Property="ProximaRevision" Title="Revisión" FormatString="{0:dd/MM/yyyy}" Width="8rem" CssClass="mm-col-media" HeaderCssClass="mm-col-media" />
     </Columns>
 </RadzenDataGrid>
 

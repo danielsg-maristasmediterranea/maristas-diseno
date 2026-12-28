@@ -71,8 +71,13 @@ Cómo instalar el tema en otra aplicación: `README.md`.
 - Un solo sistema de filtros: no los combines con `AllowFiltering` de la tabla.
 - El recuento va junto a las acciones del listado y no se repite en el paginador.
 - Toda la fila abre el registro (`RowClick` y `mm-tabla-enlace`) y el identificador es un enlace, para el teclado y para abrir en otra pestaña. Sin columna «Ver».
-- Tabla con `Density.Compact`, identificador en negrita y fijo (`Frozen`, solo esa columna) y datos secundarios debajo.
-- El desplazamiento horizontal queda dentro de la tabla, nunca en la página.
+- Tabla con `Density.Compact` e identificador en negrita en la primera columna.
+- **Un dato por columna**, con su cabecera. No juntes dos datos en una («Tipo / Ámbito»). Debajo del identificador solo va lo que lo describe o lo que no necesita columna.
+- **Sin desplazamiento horizontal**, tampoco dentro de la tabla. Si no caben todas, las columnas menos importantes se ocultan y su dato baja debajo del identificador: primero `mm-col-amplia`, después `mm-col-media`. Nunca se pierde un dato.
+- Decide con quien usa la pantalla qué columnas bajan al final: son las que sirven para distinguir las filas.
+- Única excepción: tablas para comparar cifras (presupuestos, meses, cuadrantes). Ahí sí hay desplazamiento dentro de la tabla, con la primera columna fija (`Frozen`).
+- Si se ordena por un dato que no siempre tiene columna, pon «Ordenar por» encima de la tabla.
+- Sin siglas que no entienda todo el mundo: «Resultados clave», no «KRs».
 - Si no hay filas, explica por qué y ofrece la salida.
 
 ### Fichas

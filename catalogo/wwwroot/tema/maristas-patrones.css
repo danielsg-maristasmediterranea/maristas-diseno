@@ -85,7 +85,13 @@
 .mm-resultados { margin-block: .875rem .5rem; }
 .mm-resultados p { margin: 0; color: var(--mm-texto-secundario-fuerte); font-size: .875rem; font-weight: 600; }
 
-/* Tabla: el desplazamiento horizontal queda dentro */
+/* Tabla sin desplazamiento horizontal. Al faltar sitio se ocultan primero las columnas mm-col-amplia y después
+   las mm-col-media; sus datos aparecen bajo el identificador, en mm-plegado (mm-dato-amplia y mm-dato-media).
+   Una columna, la del identificador, va sin Width para ocupar el resto. */
+.mm-tabla colgroup { display: none; }
+.mm-plegado { display: flex; flex-wrap: wrap; gap: 0 .75rem; margin-block-start: .125rem; color: var(--mm-texto-secundario-fuerte); font-size: .8125rem; }
+.mm-dato-amplia, .mm-dato-media { display: none; }
+.mm-plegado .rz-badge { margin-inline-start: .25rem; }
 .mm-tabla { min-width: 0; }
 .mm-tabla .rz-data-grid-data { max-width: 100%; }
 .mm-tabla .rz-grid-table thead th .rz-column-title-content { white-space: normal; }
@@ -175,6 +181,16 @@
     .mm-filtros-principales { grid-template-columns: minmax(0, 2.25fr) minmax(8rem, 1fr) minmax(8rem, 1fr) auto; }
     .mm-filtros-principales > .mm-buscador { grid-column: auto; }
     .mm-filtros-extra { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@container (max-width: 58rem) {
+    .mm-tabla .mm-col-amplia { display: none; }
+    .mm-dato-amplia { display: inline; }
+}
+
+@container (max-width: 46rem) {
+    .mm-tabla .mm-col-media { display: none; }
+    .mm-dato-media { display: inline; }
 }
 
 @container (min-width: 60rem) {

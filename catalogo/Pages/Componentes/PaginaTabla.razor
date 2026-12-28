@@ -1,7 +1,7 @@
 @page "/componentes/tabla"
 
 <PaginaComponente Titulo="Tabla de datos"
-                  Entrada="Compacta, con el identificador en negrita y fijo. Si no cabe, se desplaza ella, nunca la página."
+                  Entrada="Compacta y sin desplazamiento horizontal: si faltan columnas por sitio, su dato baja debajo del identificador."
                   Si="@Si" No="@No">
     <Ejemplo Titulo="Tabla compacta" Nota="Para verla con filtros y acciones, abre el listado modelo." Tipo="typeof(TablaDatos)" />
 </PaginaComponente>
@@ -10,7 +10,8 @@
     private static readonly string[] Si =
     [
         "Para comparar registros con los mismos datos.",
-        "Con el identificador en la primera columna y los datos secundarios debajo.",
+        "Con el identificador en la primera columna y un solo dato en cada una de las demás.",
+        "Con mm-col-amplia en las columnas que se ocultan primero, mm-col-media en las siguientes y su dato repetido en mm-plegado.",
         "Con toda la fila clicable y el identificador como enlace, para el teclado y para abrir en otra pestaña.",
         "Con EmptyText que explique por qué no hay nada.",
     ];
@@ -20,6 +21,6 @@
         "No añadas una columna solo para «Ver».",
         "No combines los filtros de arriba con la fila de filtros de la propia tabla (AllowFiltering).",
         "Para los datos de un solo registro: usa una ficha.",
-        "No fijes más de una columna: en móvil no quedaría sitio.",
+        "No uses desplazamiento horizontal ni columnas fijas (Frozen), salvo en tablas para comparar cifras.",
     ];
 }
