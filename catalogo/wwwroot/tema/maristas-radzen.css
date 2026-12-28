@@ -199,6 +199,12 @@
     --rz-sidebar-toggle-color: var(--mm-titulo);
     --rz-sidebar-toggle-hover-color: var(--mm-azul);
     --rz-sidebar-toggle-hover-background-color: var(--mm-azul-suave);
+    --rz-menu-top-item-background-color: transparent;
+    --rz-menu-top-item-color: var(--mm-titulo);
+    --rz-menu-top-item-icon-color: var(--mm-titulo);
+    --rz-menu-top-item-hover-color: var(--mm-azul);
+    --rz-menu-top-item-icon-hover-color: var(--mm-azul);
+    --rz-menu-top-item-selected-color: var(--mm-azul);
     --rz-panel-menu-font-size: .9375rem;
     --rz-panel-menu-item-border: none;
     --rz-panel-menu-item-border-radius: var(--mm-radio-s);
@@ -243,12 +249,22 @@
 .rz-breadcrumb-item { color: var(--rz-text-secondary-color); }
 .rz-breadcrumb-item + .rz-breadcrumb-item::before { content: "/" / ""; color: var(--rz-text-secondary-color); font-size: inherit; }
 
+.rz-breadcrumb-item .rzi { flex: none; margin-inline-end: .25rem; font-size: 1.125rem; }
+
+/* El título de la página mide lo mismo en todas, sea cual sea su TextStyle */
+h1[class*="rz-text-"] { font-size: var(--mm-titulo-1); font-weight: var(--mm-titulo-peso); line-height: var(--mm-titulo-interlineado); letter-spacing: -.02em; overflow-wrap: anywhere; }
+/* Icono dentro de un título: centrado con el texto y separado de él */
+:is(h1, h2, h3, h4, h5, h6)[class*="rz-text-"] > .rzi:first-child { margin-inline-end: .25em; font-size: 1.15em; line-height: 1; vertical-align: -.18em; }
+
 /* Pestañas en una línea: si no caben, se desplazan */
 .rz-tabview-top > .rz-tabview-nav { overflow: auto hidden; scrollbar-width: none; border-bottom: var(--rz-border-base-200); }
 .rz-tabview-top > .rz-tabview-nav li { flex: none; }
 
 /* Calendario: que quepan enteros el mes («septiembre») y el año */
 .rz-calendar-header .rz-dropdown { --rz-input-padding-inline: .625rem; --rz-dropdown-trigger-icon-margin-inline: 0; --rz-dropdown-label-padding-inline: 0; --rz-input-font-size: .875rem; }
+
+/* Columna fija: su encabezado, del mismo color que los demás */
+.rz-grid-table-fixed thead th.rz-frozen-cell { background: var(--rz-grid-header-background-color); }
 
 /* Interruptor: el círculo queda dentro de la pista */
 .rz-switch { width: 2.375rem; min-width: 2.375rem; height: 1.375rem; }
