@@ -53,4 +53,4 @@ Carga `maristas-marca.css` y usa sus variables. `maristas-patrones.css` es opcio
 
 Para una web pública, añade `data-variante="publica"` a la etiqueta `html`.
 
-La letra se carga desde Google Fonts.
+La letra, Plus Jakarta Sans, va dentro de la carpeta `tema`: no se pide nada a Google. Su licencia (SIL Open Font) permite usarla y distribuirla; conserva `letra/OFL.txt` al copiarla.

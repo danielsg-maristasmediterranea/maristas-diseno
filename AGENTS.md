@@ -10,6 +10,7 @@ Reglas de interfaz para el Portal y para cualquier aplicación nueva, la haga qu
 | Tema para Radzen.Blazor 9.0.5 | `catalogo/wwwroot/tema/maristas-radzen.css` |
 | Patrones de página (clases `mm-`) | `catalogo/wwwroot/tema/maristas-patrones.css` |
 | Logos | `catalogo/wwwroot/tema/logos/` |
+| Letra y su licencia | `catalogo/wwwroot/tema/letra/` |
 | Código de cada ejemplo | `catalogo/Ejemplos/*.razor` |
 | Cuándo usar cada componente y cuándo no | `catalogo/Pages/Componentes/*.razor` |
 | Página de listado modelo | `catalogo/Pages/Modelos/ListadoEquipos.razor` |
