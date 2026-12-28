@@ -2,8 +2,9 @@
 
 Manual de marca y catálogo de componentes para el Portal y las demás aplicaciones de Maristas Mediterránea.
 
-- **Verlo:** arranca el catálogo.
+- **Verlo:** <https://danielsg-maristasmediterranea.github.io/maristas-diseno/>
 - **Las reglas:** [AGENTS.md](AGENTS.md), para personas y para agentes de IA.
+- **Qué se puede reutilizar:** el código, sí; el logo y las imágenes, solo en trabajos para Maristas. Está en [LICENSE.md](LICENSE.md).
 
 ## Arrancar el catálogo
 
@@ -14,6 +15,8 @@ dotnet run --project catalogo
 ```
 
 Ábrelo en <http://localhost:5210>.
+
+Cada cambio que llega a `main` se publica solo en la web (`.github/workflows/publicar.yml`).
 
 ## Usar el tema en otra aplicación
 

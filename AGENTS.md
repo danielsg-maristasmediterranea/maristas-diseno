@@ -135,7 +135,7 @@ Cómo instalar el tema en otra aplicación: `README.md`.
 - El código que enseña el catálogo es el propio fichero de `Ejemplos/`: no lo copies en otro sitio.
 - Componente nuevo: ejemplo en `Ejemplos/`, página en `Pages/Componentes/` y entrada en `Datos/PaginasComponentes.cs`.
 - Radzen está fijado a 9.0.5. Si se sube de versión, revisa `maristas-radzen.css` y todo el catálogo.
-- Se comparte con proveedores: solo datos inventados, sin nombres reales, secretos ni direcciones internas.
+- Este repositorio es público, y también su historial: solo datos inventados, sin nombres reales, correos, secretos ni direcciones internas.
 
 ## Diferencias con las reglas anteriores del Portal
 

@@ -1,0 +1,41 @@
+name: Publicar el catálogo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacion.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet publish catalogo -c Release -o salida --nologo
+      # La web cuelga de /<repositorio>/. GitHub Pages responde con 404.html a las direcciones internas del
+      # catálogo: al ser una copia de la portada, se abre la página pedida.
+      - name: Adaptar a GitHub Pages
+        run: |
+          sed -i 's|<base href="/" />|<base href="/${{ github.event.repository.name }}/" />|' salida/wwwroot/index.html
+          grep -q '<base href="/${{ github.event.repository.name }}/" />' salida/wwwroot/index.html
+          cp salida/wwwroot/index.html salida/wwwroot/404.html
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: salida/wwwroot
+      - id: publicacion
+        uses: actions/deploy-pages@v5
