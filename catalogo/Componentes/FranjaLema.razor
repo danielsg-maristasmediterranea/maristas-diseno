@@ -1,0 +1,52 @@
+@* Franja con el lema del curso. Solo para la portada. Si no hay lema, no pinta nada. *@
+@using System.Net.Http.Json
+@using System.Text.Json
+@inject HttpClient Http
+
+@if (_cargando || _lema is not null)
+{
+    <section class="mm-lema" aria-label="Lema del curso">
+        @if (_lema is not null)
+        {
+            <div class="mm-lema-texto">
+                <span>Lema del curso @_lema.Curso</span>
+                @if (_lema.DelMes(Mes) is { } mes)
+                {
+                    <p>@_lema.TextoConSublema <span>@mes.Sublema</span></p>
+                }
+                else
+                {
+                    <p>@_lema.Texto</p>
+                }
+                <a href="@_lema.Enlace" target="_blank" rel="noopener">Ver los recursos del lema<RadzenIcon Icon="open_in_new" aria-hidden="true" /><span class="mm-solo-lector"> (se abre en otra pestaña)</span></a>
+            </div>
+            <div class="mm-lema-piezas">
+                @foreach (var pieza in _lema.Piezas(Mes))
+                {
+                    <img src="@($"tema/lema/{pieza}")" width="160" height="160" alt="" />
+                }
+            </div>
+        }
+    </section>
+}
+
+@code {
+    /// <summary>Mes que se enseña. Por defecto, el actual.</summary>
+    [Parameter] public int Mes { get; set; } = DateTime.Today.Month;
+
+    private Lema? _lema;
+    private bool _cargando = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _lema = await Http.GetFromJsonAsync<Lema>("tema/lema/lema.json");
+        }
+        catch (Exception e) when (e is HttpRequestException or JsonException)
+        {
+            // Sin lema, la portada se queda como está.
+        }
+        _cargando = false;
+    }
+}

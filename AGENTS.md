@@ -10,9 +10,11 @@ Reglas de interfaz para el Portal y para cualquier aplicación nueva, la haga qu
 | Tema para Radzen.Blazor 9.0.5 | `catalogo/wwwroot/tema/maristas-radzen.css` |
 | Patrones de página (clases `mm-`) | `catalogo/wwwroot/tema/maristas-patrones.css` |
 | Logos | `catalogo/wwwroot/tema/logos/` |
+| Lema del curso (texto, enlace y piezas) | `catalogo/wwwroot/tema/lema/` |
 | Letra y su licencia | `catalogo/wwwroot/tema/letra/` |
 | Código de cada ejemplo | `catalogo/Ejemplos/*.razor` |
 | Cuándo usar cada componente y cuándo no | `catalogo/Pages/Componentes/*.razor` |
+| Portada modelo, con el lema | `catalogo/Pages/Modelos/Portada.razor` |
 | Página de listado modelo | `catalogo/Pages/Modelos/ListadoEquipos.razor` |
 | Página de ficha modelo | `catalogo/Pages/Modelos/FichaEquipo.razor` |
 
@@ -78,6 +80,14 @@ Cómo instalar el tema en otra aplicación: `README.md`.
 - **Lectura sin campos desactivados.** En consulta, pares etiqueta-valor (`dl.mm-lectura`). Los campos aparecen solo al pulsar «Editar».
 - Cabecera con ruta, identificador, estado si es una excepción, «Volver al listado» (que conserva los filtros) y «Editar» si hay permiso.
 - Pestañas en una sola línea, que se desplaza si no caben.
+
+### Portada y lema del curso
+
+- El lema va solo en la portada, con `FranjaLema`: el sublema y la pieza del mes cambian solos. Nunca en listados, fichas ni formularios.
+- Es texto con nuestra letra, no una imagen. Los colores del cartel se quedan dentro de las piezas: botones y enlaces siguen en azul.
+- Las piezas de madera, a partir de 4,5rem. Más pequeño, los dibujos sueltos de `lema/dibujos`. El corazón morado del lema no sustituye al logo.
+- Sin animaciones ni ventanas de bienvenida.
+- Sin lema, la portada tiene que verse bien igual.
 
 ## Botones
 

@@ -54,3 +54,7 @@ Carga `maristas-marca.css` y usa sus variables. `maristas-patrones.css` es opcio
 Para una web pública, añade `data-variante="publica"` a la etiqueta `html`.
 
 La letra, Plus Jakarta Sans, va dentro de la carpeta `tema`: no se pide nada a Google. Su licencia (SIL Open Font) permite usarla y distribuirla; conserva `letra/OFL.txt` al copiarla.
+
+## Cambiar el lema cada curso
+
+Sustituye el contenido de `catalogo/wwwroot/tema/lema`: las imágenes, con fondo transparente, y `lema.json`, con el texto, el curso, el enlace y el sublema y la pieza de cada mes. Los meses que no estén en la lista muestran solo el lema. Sin `lema.json`, la portada no muestra la franja.

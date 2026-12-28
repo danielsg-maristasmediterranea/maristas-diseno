@@ -1,0 +1,19 @@
+{
+  "curso": "2026-2027",
+  "texto": "¿Te imaginas?",
+  "textoConSublema": "¿Te imaginas…",
+  "enlace": "https://champagnat.eu/lemaeducativo/",
+  "pieza": "piezas/curso.webp",
+  "meses": [
+    { "mes": 9, "sublema": "todo lo que puede ser?", "pieza": "dibujos/mochila.webp" },
+    { "mes": 10, "sublema": "que nadie camina solo?", "pieza": "piezas/huellas.webp" },
+    { "mes": 11, "sublema": "que todos tengan voz?", "pieza": "piezas/megafono.webp" },
+    { "mes": 12, "sublema": "que Dios nace en ti?", "pieza": "piezas/nacimiento.webp" },
+    { "mes": 1, "sublema": "ser paz para otros?", "pieza": "piezas/paz.webp" },
+    { "mes": 2, "sublema": "un amor que transforma?", "pieza": "piezas/corazon.webp" },
+    { "mes": 3, "sublema": "empezar de nuevo?", "pieza": "piezas/volver.webp" },
+    { "mes": 4, "sublema": "que todo está conectado?", "pieza": "piezas/conexion.webp" },
+    { "mes": 5, "sublema": "ser inspiración?", "pieza": "piezas/maria.webp" },
+    { "mes": 6, "sublema": "que esto es solo el principio?", "pieza": "piezas/violetas.webp" }
+  ]
+}

@@ -1,0 +1,67 @@
+@page "/modelos/portada"
+@* Página modelo: portada de una aplicación, con el lema del curso. Es el único sitio de gestión donde aparece. *@
+@inject NotificationService Avisos
+
+<PageTitle>Inicio</PageTitle>
+
+<div class="mm-pagina">
+    <h1>Inicio</h1>
+
+    <FranjaLema Mes="@(Mes ?? DateTime.Today.Month)" />
+
+    <div class="mm-portada">
+        <RadzenCard class="mm-panel">
+            <h2 class="mm-seccion">Pendiente</h2>
+            <ul class="mm-enlaces">
+                @foreach (var p in Pendientes)
+                {
+                    <li>
+                        <a href="modelos/portada" @onclick="NoDisponible" @onclick:preventDefault="true">
+                            <span>
+                                <strong>@p.Texto</strong>
+                                <span class="mm-secundario">@(p.Fecha < DateTime.Today ? "Era" : "Hasta") el @p.Fecha.ToString("dd/MM/yyyy")</span>
+                            </span>
+                            @if (p.Fecha < DateTime.Today)
+                            {
+                                <RadzenBadge Text="Vencida" BadgeStyle="BadgeStyle.Danger" Shade="Shade.Lighter" />
+                            }
+                        </a>
+                    </li>
+                }
+            </ul>
+        </RadzenCard>
+        <RadzenCard class="mm-panel">
+            <h2 class="mm-seccion">Aplicaciones</h2>
+            <ul class="mm-enlaces">
+                <li><a href="modelos/equipos"><RadzenIcon Icon="devices" aria-hidden="true" /><strong>Equipos</strong></a></li>
+                @foreach (var (icono, texto) in Aplicaciones)
+                {
+                    <li><a href="modelos/portada" @onclick="NoDisponible" @onclick:preventDefault="true"><RadzenIcon Icon="@icono" aria-hidden="true" /><strong>@texto</strong></a></li>
+                }
+            </ul>
+        </RadzenCard>
+    </div>
+</div>
+
+@code {
+    // Solo para la muestra: /modelos/portada?mes=5 enseña la franja de mayo. En tu aplicación basta con <FranjaLema />.
+    [SupplyParameterFromQuery] public int? Mes { get; set; }
+
+    private static readonly (string Texto, DateTime Fecha)[] Pendientes =
+    [
+        ("Revisar el portátil EQ-0001", DateTime.Today.AddDays(-9)),
+        ("Aprobar dos solicitudes de vacaciones", DateTime.Today.AddDays(4)),
+        ("Firmar el acta de la reunión de centro", DateTime.Today.AddDays(11)),
+        ("Confirmar la reserva del salón de actos", DateTime.Today.AddDays(16)),
+    ];
+
+    private static readonly (string Icono, string Texto)[] Aplicaciones =
+    [
+        ("directions_car", "Vehículos"),
+        ("meeting_room", "Reserva de salas"),
+        ("beach_access", "Vacaciones y permisos"),
+        ("build", "Incidencias"),
+    ];
+
+    private void NoDisponible() => Avisos.Notify(NotificationSeverity.Info, "Esto es una página modelo", "Esta acción no hace nada aquí.");
+}
