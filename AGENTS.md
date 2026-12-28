@@ -22,7 +22,8 @@ Cómo instalar el tema en otra aplicación: `README.md`.
 
 1. Si es un listado o una ficha, parte de la página modelo.
 2. Para cada componente, abre su página y su ejemplo. No inventes parámetros de Radzen: compruébalos en los ejemplos o en la documentación de la versión 9.0.5.
-3. Si falta algo, propón añadirlo aquí en vez de resolverlo solo en tu aplicación.
+3. Si no hay página modelo que sirva, mira cómo resuelven esa pantalla productos conocidos antes de inventar.
+4. Si falta algo, propón añadirlo aquí en vez de resolverlo solo en tu aplicación.
 
 ## Marca
 
@@ -38,7 +39,8 @@ Cómo instalar el tema en otra aplicación: `README.md`.
 
 ## Textos
 
-- De tú, con frases cortas y palabras de uso diario.
+- De tú, con frases cortas y palabras de uso diario: «Subir archivos», no «¡Vamos allá!».
+- Sin eslóganes, saludos ni descripciones que repitan el título, la etiqueta o el botón. Los textos de ayuda, solo si evitan un error o explican una consecuencia.
 - **Nada en mayúsculas**: ni `text-transform: uppercase` ni `.ToUpper()` al pintar. Los datos se muestran como están guardados.
 - Botones con el verbo de la tarea: «Guardar cambios», no «Aceptar».
 - Los errores dicen qué ha pasado y qué hacer. Sin códigos ni mensajes técnicos.
@@ -51,15 +53,22 @@ Cómo instalar el tema en otra aplicación: `README.md`.
 - **Un solo `h1`**, igual que la entrada del menú. No lo repitas dentro de la tarjeta.
 - Título a la izquierda y acciones a la derecha. En móvil el alta sigue visible y el resto pasa a un menú «⋯».
 - El contenido va en un `RadzenCard class="mm-panel"`: borde fino, sin sombra. Sin tarjetas dentro de tarjetas.
-- Mientras carga, el título ya se ve. Los errores y la falta de permisos van en un `RadzenAlert`.
+- Mientras carga, el título y los filtros ya se ven. Lo demás es un solo esqueleto (`mm-esqueleto`, con `RadzenSkeleton`) con la forma y el alto de lo que llega; de ahí, directo a los datos o al vacío.
+- Nada se mueve al cargar: las imágenes llevan `width` y `height`, o un hueco con alto fijo.
+- **Nunca una ventana sobre otra.** Resuélvelo todo en la misma. Única excepción: la confirmación de borrado, y mejor si se borra desde la ficha.
+- Sin rayas de color a la izquierda de tarjetas, listas o avisos.
+- **Etiquetas de estado solo para excepciones**: averiado, vencido, retrasado. El estado normal va en texto.
+- Sin métricas de adorno ni el mismo dato dos veces. Antes de quitar un filtro o un dato que ya existe, pregunta a quien usa la pantalla.
+- Los errores y la falta de permisos van en un `RadzenAlert`.
 - Pie al final del contenido, no fijo.
 
 ### Listados
 
 - A la vista, el buscador y los dos filtros más usados. El resto, bajo «Más filtros».
-- Los filtros aplicados salen como etiquetas que se pueden quitar.
+- Los filtros aplicados que quedan ocultos en «Más filtros» salen como etiquetas que se pueden quitar. Los que están a la vista no se repiten.
 - Un solo sistema de filtros: no los combines con `AllowFiltering` de la tabla.
-- El recuento va junto a las acciones del listado.
+- El recuento va junto a las acciones del listado y no se repite en el paginador.
+- Toda la fila abre el registro (`RowClick` y `mm-tabla-enlace`) y el identificador es un enlace, para el teclado y para abrir en otra pestaña. Sin columna «Ver».
 - Tabla con `Density.Compact`, identificador en negrita y fijo (`Frozen`, solo esa columna) y datos secundarios debajo.
 - El desplazamiento horizontal queda dentro de la tabla, nunca en la página.
 - Si no hay filas, explica por qué y ofrece la salida.
@@ -67,7 +76,7 @@ Cómo instalar el tema en otra aplicación: `README.md`.
 ### Fichas
 
 - **Lectura sin campos desactivados.** En consulta, pares etiqueta-valor (`dl.mm-lectura`). Los campos aparecen solo al pulsar «Editar».
-- Cabecera con ruta, identificador, estado, «Volver al listado» (que conserva los filtros) y «Editar» si hay permiso.
+- Cabecera con ruta, identificador, estado si es una excepción, «Volver al listado» (que conserva los filtros) y «Editar» si hay permiso.
 - Pestañas en una sola línea, que se desplaza si no caben.
 
 ## Botones
@@ -77,7 +86,7 @@ Cómo instalar el tema en otra aplicación: `README.md`.
 | Alta, en la cabecera | `Primary`, `Small`, icono `add` |
 | Otras acciones de la página | `Primary`, `Variant.Outlined`, `Small` |
 | Acciones del listado | `Primary`, `Variant.Text`, `Small` |
-| Ver o editar una fila | `Primary`, `Variant.Text`, `Small`, con `aria-label` que nombre el registro |
+| Acción propia de una fila (abrirla no lleva botón) | `Primary`, `Variant.Text`, `Small`, con `aria-label` que nombre el registro |
 | Guardar un formulario | `Primary`, «Guardar cambios», icono `save`, bloqueado mientras guarda |
 | Cancelar o volver | `Base`, `Variant.Outlined` |
 | Borrar | `Danger`, con confirmación que nombre el registro |
@@ -99,6 +108,7 @@ Cómo instalar el tema en otra aplicación: `README.md`.
 
 ## Antes de darlo por bueno
 
+- Repasada otra vez para quitar: textos, datos, etiquetas y botones que no hacen falta.
 - Compila sin errores ni avisos nuevos.
 - Mirado en el navegador a 320, 390, 650 y 1.050 px, sin desplazamiento horizontal de la página.
 - Probado con teclado, y con los estados de carga, vacío y error.

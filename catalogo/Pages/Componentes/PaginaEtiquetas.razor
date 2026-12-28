@@ -1,20 +1,21 @@
 @page "/componentes/etiquetas"
 
 <PaginaComponente Titulo="Etiquetas de estado"
-                  Entrada="Fondo suave y texto oscuro. El texto dice el estado; el color solo ayuda."
+                  Entrada="Para lo que se sale de lo normal. Lo demás va en texto, y así la etiqueta se ve."
                   Si="@Si" No="@No">
-    <Ejemplo Titulo="Estados habituales" Tipo="typeof(EtiquetasEstado)" />
+    <Ejemplo Titulo="Normal en texto, excepción con etiqueta" Tipo="typeof(EtiquetasEstado)" />
 </PaginaComponente>
 
 @code {
     private static readonly string[] Si =
     [
-        "Para el estado de un registro en una tabla o junto al título.",
-        "Verde, bien; ámbar, pronto hará falta algo; rojo, hay un problema; azul, información; gris, inactivo.",
+        "Cuando alguien tiene que hacer algo: averiado, vencido, retrasado.",
+        "Rojo, hay un problema; ámbar, pronto hará falta algo.",
     ];
 
     private static readonly string[] No =
     [
+        "No pongas una en cada fila: si todas la llevan, ninguna destaca.",
         "No comuniques nada solo con el color.",
         "No la uses como botón ni como filtro.",
         "No uses BadgeStyle.Secondary: el magenta es de marca, no un estado.",

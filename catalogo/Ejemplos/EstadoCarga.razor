@@ -1,4 +1,10 @@
-<div class="mm-cargando" role="status">
-    <RadzenProgressBarCircular ShowValue="false" Mode="ProgressBarMode.Indeterminate" Size="ProgressBarCircularSize.Small" />
-    Cargando equipos…
+<div class="mm-esqueleto" role="status">
+    <span class="mm-solo-lector">Cargando equipos…</span>
+    @for (var i = 0; i < 4; i++)
+    {
+        <div>
+            <RadzenSkeleton Animation="SkeletonAnimation.Pulse" />
+            <RadzenSkeleton Animation="SkeletonAnimation.Pulse" />
+        </div>
+    }
 </div>

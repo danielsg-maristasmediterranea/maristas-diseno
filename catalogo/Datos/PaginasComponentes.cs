@@ -14,7 +14,7 @@ public static class PaginasComponentes
         new("Casillas e interruptor", "componentes/casillas", "check_box", "Casilla, opciones e interruptor"),
         new("Tarjeta", "componentes/tarjeta", "crop_landscape", "Agrupar contenido relacionado"),
         new("Tabla de datos", "componentes/tabla", "table", "Listados que se ordenan y paginan"),
-        new("Etiquetas de estado", "componentes/etiquetas", "label", "El estado de un registro"),
+        new("Etiquetas de estado", "componentes/etiquetas", "label", "Solo para lo que se sale de lo normal"),
         new("Alertas", "componentes/alertas", "info", "Avisos, errores y confirmaciones"),
         new("Pestañas", "componentes/pestanas", "tab", "Partes de una misma ficha"),
         new("Ruta de navegación", "componentes/ruta", "chevron_right", "Dónde está la página"),

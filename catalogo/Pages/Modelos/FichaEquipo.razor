@@ -16,9 +16,9 @@
         <div class="mm-titular">
             <div class="mm-titulo">
                 <h1>@(_equipo is null ? "Equipo" : $"{_equipo.Codigo} · {_equipo.Nombre}")</h1>
-                @if (_equipo is not null)
+                @if (_equipo is not null && EstadosVista.Excepcion(_equipo.Estado) is { } estilo)
                 {
-                    <RadzenBadge Text="@_equipo.Estado" BadgeStyle="@EstadosVista.Estilo(_equipo.Estado)" Shade="Shade.Lighter" />
+                    <RadzenBadge Text="@_equipo.Estado" BadgeStyle="@estilo" Shade="Shade.Lighter" />
                 }
             </div>
             <div class="mm-acciones">
@@ -128,7 +128,6 @@
                         <div class="mm-vacio">
                             <RadzenIcon Icon="build" aria-hidden="true" />
                             <strong>Todavía no hay revisiones</strong>
-                            <p>Cuando se haga la primera, aparecerá aquí con su fecha y su resultado.</p>
                         </div>
                     </RadzenCard>
                 </RadzenTabsItem>
@@ -165,7 +164,7 @@
         await Task.Delay(600); // Simula la espera del servidor.
         EquiposDemo.Todos[EquiposDemo.Todos.FindIndex(e => e.Id == Id)] = datos;
         (_equipo, _form, _guardando) = (datos, null, false);
-        Avisos.Notify(NotificationSeverity.Success, "Cambios guardados", $"{datos.Codigo} está al día.");
+        Avisos.Notify(NotificationSeverity.Success, "Cambios guardados");
     }
 
     private static RenderFragment Dato(string etiqueta, string? valor, string? clase = null) =>

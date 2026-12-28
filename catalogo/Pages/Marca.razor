@@ -48,7 +48,16 @@
     }
     else if (_colores.Count == 0)
     {
-        <div class="mm-cargando" role="status">Cargando colores…</div>
+        <div class="mm-esqueleto" role="status">
+            <span class="mm-solo-lector">Cargando colores…</span>
+            @for (var i = 0; i < 10; i++)
+            {
+                <div>
+                    <RadzenSkeleton Animation="SkeletonAnimation.Pulse" />
+                    <RadzenSkeleton Animation="SkeletonAnimation.Pulse" />
+                </div>
+            }
+        </div>
     }
     <ul class="cat-rejilla cat-colores">
         @foreach (var c in _colores)

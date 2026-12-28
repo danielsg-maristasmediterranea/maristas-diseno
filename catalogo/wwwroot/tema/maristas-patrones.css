@@ -93,6 +93,12 @@
 .mm-tabla.rz-density-compact { --rz-grid-cell-padding: .5rem .625rem; --rz-grid-cell-line-height: 1.375; --rz-grid-header-cell-padding: .5rem 0; --rz-grid-header-title-padding-inline: .625rem 0; }
 .mm-celda { white-space: normal; overflow-wrap: anywhere; }
 .mm-celda strong { color: var(--mm-titulo); font-weight: 700; }
+.mm-celda a { color: var(--mm-azul); font-weight: 700; text-decoration: none; }
+.mm-celda a:is(:hover, :focus-visible) { text-decoration: underline; }
+/* Tabla en la que toda la fila abre el registro */
+.mm-tabla-enlace .rz-data-row { cursor: pointer; }
+.mm-tabla-enlace .rz-data-row:hover > td { background: var(--mm-azul-suave); }
+.mm-tabla-enlace .rz-data-row:hover a { text-decoration: underline; }
 .mm-secundario { color: var(--mm-texto-secundario-fuerte); font-size: .8125rem; }
 
 /* Lectura: pares etiqueta-valor, sin campos desactivados */
@@ -118,7 +124,15 @@
 .mm-vacio > .rzi { color: var(--mm-azul); background: var(--mm-azul-suave); border-radius: var(--mm-radio-m); width: 3rem; height: 3rem; line-height: 3rem; font-size: 1.5rem; }
 .mm-vacio strong { color: var(--mm-titulo); font-size: 1rem; }
 .mm-vacio p { margin: 0 0 .5rem; max-width: 28rem; color: var(--mm-texto-secundario-fuerte); }
-.mm-cargando { display: flex; align-items: center; justify-content: center; gap: .75rem; padding: 2.5rem 1rem; color: var(--mm-texto-secundario-fuerte); }
+/* Texto que solo oye quien usa un lector de pantalla */
+.mm-solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Carga: filas con el alto de las de la tabla compacta, para que nada se mueva al llegar los datos */
+.mm-esqueleto { border: 1px solid var(--mm-linea); border-radius: var(--mm-radio-s); }
+.mm-esqueleto > div:last-child { border: 0; }
+.mm-esqueleto > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.5rem; align-items: center; height: var(--mm-esqueleto-fila, 3.5625rem); border-block-end: 1px solid var(--mm-linea); padding-inline: .625rem; }
+.mm-esqueleto .rz-skeleton { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .mm-esqueleto .rz-skeleton { animation: none; } }
 
 @container (min-width: 25rem) {
     .mm-filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -141,6 +155,7 @@
 }
 
 @container (max-width: 34rem) {
+    .mm-esqueleto { --mm-esqueleto-fila: 4.5rem; }
     .mm-cabecera .rz-breadcrumb { display: none; }
     .mm-ruta-movil { display: inline-flex; }
     .mm-solo-escritorio { display: none; }

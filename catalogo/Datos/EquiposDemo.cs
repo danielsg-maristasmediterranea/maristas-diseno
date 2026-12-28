@@ -51,11 +51,6 @@ public static class EquiposDemo
 
 public static class EstadosVista
 {
-    public static Radzen.BadgeStyle Estilo(string estado) => estado switch
-    {
-        "En uso" => Radzen.BadgeStyle.Success,
-        "En préstamo" => Radzen.BadgeStyle.Info,
-        "Averiado" => Radzen.BadgeStyle.Danger,
-        _ => Radzen.BadgeStyle.Light,
-    };
+    /// <summary>Color de la etiqueta si el estado pide atención; null si es normal y basta con el texto.</summary>
+    public static Radzen.BadgeStyle? Excepcion(string estado) => estado == "Averiado" ? Radzen.BadgeStyle.Danger : null;
 }

@@ -16,7 +16,7 @@
                       Click="@(() => _verCodigo = !_verCodigo)" />
         <RadzenButton Text="@(_copiado ? "Copiado" : "Copiar")" Icon="@(_copiado ? "check" : "content_copy")" Variant="Variant.Text" Size="ButtonSize.Small"
                       aria-label="@($"Copiar código: {Titulo}")" Click="@Copiar" />
-        <span class="rz-visually-hidden" role="status">@(_copiado ? "Código copiado" : "")</span>
+        <span class="mm-solo-lector" role="status">@(_copiado ? "Código copiado" : "")</span>
     </div>
     @if (_verCodigo)
     {

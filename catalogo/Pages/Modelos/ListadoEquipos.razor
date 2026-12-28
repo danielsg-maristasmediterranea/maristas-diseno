@@ -31,86 +31,91 @@
         </div>
     </header>
 
-    @if (_cargando)
-    {
-        <div class="mm-cargando" role="status">
-            <RadzenProgressBarCircular ShowValue="false" Mode="ProgressBarMode.Indeterminate" Size="ProgressBarCircularSize.Small" />
-            Cargando equipos…
+    <RadzenCard class="mm-panel">
+        <div class="mm-filtros mm-filtros-principales" role="group" aria-label="Filtros">
+            <RadzenFormField Text="Buscar" Component="EquiposBuscar" Variant="Variant.Outlined" AllowFloatingLabel="false" class="mm-buscador">
+                <Start><RadzenIcon Icon="search" aria-hidden="true" /></Start>
+                <ChildContent>
+                    <RadzenTextBox Name="EquiposBuscar" @bind-Value="F.Texto" @bind-Value:after="Filtrar" Immediate="true"
+                                   Placeholder="Código, nombre, ubicación…" aria-label="Buscar por código, nombre o ubicación" />
+                </ChildContent>
+            </RadzenFormField>
+            <RadzenFormField Text="Estado" Component="EquiposEstado" Variant="Variant.Outlined">
+                <RadzenDropDown Name="EquiposEstado" @bind-Value="F.Estado" @bind-Value:after="Filtrar" Data="@EquiposDemo.Estados" AllowClear="true" />
+            </RadzenFormField>
+            <RadzenFormField Text="Tipo" Component="EquiposTipo" Variant="Variant.Outlined">
+                <RadzenDropDown Name="EquiposTipo" @bind-Value="F.Tipo" @bind-Value:after="Filtrar" Data="@EquiposDemo.Tipos" AllowClear="true" />
+            </RadzenFormField>
+            <RadzenButton Text="@(_masFiltros ? "Menos filtros" : "Más filtros")" Icon="tune" Variant="Variant.Outlined" Size="ButtonSize.Small"
+                          aria-controls="equipos-mas-filtros" aria-expanded="@(_masFiltros ? "true" : "false")"
+                          Click="@(() => _masFiltros = !_masFiltros)" />
         </div>
-    }
-    else
-    {
-        <RadzenCard class="mm-panel">
-            <div class="mm-filtros mm-filtros-principales" role="group" aria-label="Filtros">
-                <RadzenFormField Text="Buscar" Component="EquiposBuscar" Variant="Variant.Outlined" AllowFloatingLabel="false" class="mm-buscador">
-                    <Start><RadzenIcon Icon="search" aria-hidden="true" /></Start>
-                    <ChildContent>
-                        <RadzenTextBox Name="EquiposBuscar" @bind-Value="F.Texto" @bind-Value:after="Filtrar" Immediate="true"
-                                       Placeholder="Código, nombre, ubicación…" aria-label="Buscar por código, nombre o ubicación" />
-                    </ChildContent>
-                </RadzenFormField>
-                <RadzenFormField Text="Estado" Component="EquiposEstado" Variant="Variant.Outlined">
-                    <RadzenDropDown Name="EquiposEstado" @bind-Value="F.Estado" @bind-Value:after="Filtrar" Data="@EquiposDemo.Estados" AllowClear="true" />
-                </RadzenFormField>
-                <RadzenFormField Text="Tipo" Component="EquiposTipo" Variant="Variant.Outlined">
-                    <RadzenDropDown Name="EquiposTipo" @bind-Value="F.Tipo" @bind-Value:after="Filtrar" Data="@EquiposDemo.Tipos" AllowClear="true" />
-                </RadzenFormField>
-                <RadzenButton Text="@(_masFiltros ? "Menos filtros" : "Más filtros")" Icon="tune" Variant="Variant.Outlined" Size="ButtonSize.Small"
-                              aria-controls="equipos-mas-filtros" aria-expanded="@(_masFiltros ? "true" : "false")"
-                              Click="@(() => _masFiltros = !_masFiltros)" />
-            </div>
-            <div id="equipos-mas-filtros" class="mm-filtros mm-filtros-extra" hidden="@(!_masFiltros)" role="group" aria-label="Más filtros">
-                <RadzenFormField Text="Centro" Component="EquiposCentro" Variant="Variant.Outlined">
-                    <RadzenDropDown Name="EquiposCentro" @bind-Value="F.Centro" @bind-Value:after="Filtrar" Data="@EquiposDemo.Centros" AllowClear="true" />
-                </RadzenFormField>
-                <RadzenFormField Text="Revisión antes de" Component="EquiposRevision" Variant="Variant.Outlined">
-                    <RadzenDatePicker Name="EquiposRevision" @bind-Value="F.RevisionAntesDe" @bind-Value:after="Filtrar" DateFormat="dd/MM/yyyy" AllowClear="true" />
-                </RadzenFormField>
-            </div>
+        <div id="equipos-mas-filtros" class="mm-filtros mm-filtros-extra" hidden="@(!_masFiltros)" role="group" aria-label="Más filtros">
+            <RadzenFormField Text="Centro" Component="EquiposCentro" Variant="Variant.Outlined">
+                <RadzenDropDown Name="EquiposCentro" @bind-Value="F.Centro" @bind-Value:after="Filtrar" Data="@EquiposDemo.Centros" AllowClear="true" />
+            </RadzenFormField>
+            <RadzenFormField Text="Revisión antes de" Component="EquiposRevision" Variant="Variant.Outlined">
+                <RadzenDatePicker Name="EquiposRevision" @bind-Value="F.RevisionAntesDe" @bind-Value:after="Filtrar" DateFormat="dd/MM/yyyy" AllowClear="true" />
+            </RadzenFormField>
+        </div>
 
-            @if (Aplicados.Any())
-            {
-                <ul class="mm-filtros-aplicados" aria-label="Filtros aplicados">
-                    @foreach (var (texto, quitar) in Aplicados)
-                    {
-                        <li @key="texto">
-                            <button type="button" class="mm-filtro" aria-label="@($"Quitar filtro {texto}")" @onclick="() => { quitar(); Filtrar(); }">
-                                <span>@texto</span><RadzenIcon Icon="close" aria-hidden="true" />
-                            </button>
-                        </li>
-                    }
-                </ul>
-            }
+        @* Los filtros que no se ven también cuentan: se enseñan como etiquetas. *@
+        @if (!_masFiltros && Aplicados.Any())
+        {
+            <ul class="mm-filtros-aplicados" aria-label="Otros filtros aplicados">
+                @foreach (var (texto, quitar) in Aplicados)
+                {
+                    <li @key="texto">
+                        <button type="button" class="mm-filtro" aria-label="@($"Quitar filtro {texto}")" @onclick="() => { quitar(); Filtrar(); }">
+                            <span>@texto</span><RadzenIcon Icon="close" aria-hidden="true" />
+                        </button>
+                    </li>
+                }
+            </ul>
+        }
 
-            <div class="mm-resultados">
-                <p aria-live="polite">@_filtrados.Count de @EquiposDemo.Todos.Count equipos</p>
-                <div class="mm-acciones">
-                    <RadzenButton Text="Exportar a Excel" Icon="download" Variant="Variant.Text" Size="ButtonSize.Small" Click="@NoDisponible" />
-                </div>
+        <div class="mm-resultados">
+            <p aria-live="polite">@(_cargando ? "Cargando equipos…" : $"{_filtrados.Count} de {EquiposDemo.Todos.Count} equipos")</p>
+            <div class="mm-acciones">
+                <RadzenButton Text="Exportar a Excel" Icon="download" Variant="Variant.Text" Size="ButtonSize.Small" Disabled="@_cargando" Click="@NoDisponible" />
             </div>
+        </div>
 
+        @if (_cargando)
+        {
+            @* Encabezado, 10 filas y paginador: el alto de la tabla, para que nada se mueva al llegar los datos. *@
+            <div class="mm-esqueleto" aria-hidden="true">
+                @for (var i = 0; i < 12; i++)
+                {
+                    <div>
+                        <RadzenSkeleton Animation="SkeletonAnimation.Pulse" />
+                        <RadzenSkeleton Animation="SkeletonAnimation.Pulse" />
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
             @if (_filtrados.Count == 0)
             {
                 <div class="mm-vacio">
                     <RadzenIcon Icon="search_off" aria-hidden="true" />
                     <strong>No hay equipos con estos filtros</strong>
-                    <p>Prueba con otro texto o quita alguno de los filtros aplicados.</p>
                     <RadzenButton Text="Quitar filtros" Variant="Variant.Outlined" Size="ButtonSize.Small" Click="@QuitarTodos" />
                 </div>
             }
             else
             {
-                <RadzenDataGrid class="mm-tabla" Data="@_filtrados" TItem="Equipo" AllowSorting="true" AllowPaging="true" PageSize="10"
+                <RadzenDataGrid class="mm-tabla mm-tabla-enlace" Data="@_filtrados" TItem="Equipo" AllowSorting="true" AllowPaging="true" PageSize="10"
                                 Density="Density.Compact" GridLines="DataGridGridLines.Horizontal" Responsive="false"
-                                ShowPagingSummary="true" PagerHorizontalAlign="HorizontalAlign.Left" PagingSummaryFormat="Página {0} de {1} · {2} equipos"
-                                RowClick="@(a => Abrir(a.Data!.Id))" RowRender="@(a => a.Attributes.Add("style", "cursor: pointer;"))">
+                                ShowPagingSummary="true" PagerHorizontalAlign="HorizontalAlign.Left" PagingSummaryFormat="Página {0} de {1}"
+                                RowClick="@(a => Abrir(a.Data!.Id))">
                     <Columns>
                         <RadzenDataGridColumn Property="Codigo" Title="Equipo" Frozen="true" Width="clamp(8.5rem, 40cqi, 15rem)">
                             <Template Context="e">
                                 <div class="mm-celda">
-                                    <strong>@e.Codigo</strong>
+                                    <a href="@($"modelos/equipos/{e.Id}")" @onclick:stopPropagation="true">@e.Codigo</a>
                                     <div>@e.Nombre</div>
-                                    <div class="mm-secundario">@e.Tipo</div>
                                 </div>
                             </Template>
                         </RadzenDataGridColumn>
@@ -123,7 +128,16 @@
                             </Template>
                         </RadzenDataGridColumn>
                         <RadzenDataGridColumn Property="Estado" Title="Estado" MinWidth="8rem">
-                            <Template Context="e"><RadzenBadge Text="@e.Estado" BadgeStyle="@EstadosVista.Estilo(e.Estado)" Shade="Shade.Lighter" /></Template>
+                            <Template Context="e">
+                                @if (EstadosVista.Excepcion(e.Estado) is { } estilo)
+                                {
+                                    <RadzenBadge Text="@e.Estado" BadgeStyle="@estilo" Shade="Shade.Lighter" />
+                                }
+                                else
+                                {
+                                    @e.Estado
+                                }
+                            </Template>
                         </RadzenDataGridColumn>
                         <RadzenDataGridColumn Property="ProximaRevision" Title="Próxima revisión" MinWidth="9rem">
                             <Template Context="e">
@@ -135,22 +149,16 @@
                                     }
                                     else if (e.ProximaRevision <= DateTime.Today.AddDays(30))
                                     {
-                                        <RadzenBadge Text="En 30 días o menos" BadgeStyle="BadgeStyle.Warning" Shade="Shade.Lighter" />
+                                        <RadzenBadge Text="Pronto" BadgeStyle="BadgeStyle.Warning" Shade="Shade.Lighter" />
                                     }
                                 </div>
-                            </Template>
-                        </RadzenDataGridColumn>
-                        <RadzenDataGridColumn Title="Acciones" Width="6rem" Sortable="false" TextAlign="TextAlign.Center">
-                            <Template Context="e">
-                                <RadzenButton Text="Ver" Variant="Variant.Text" Size="ButtonSize.Small" aria-label="@($"Ver {e.Codigo}")"
-                                              Click="@(() => Abrir(e.Id))" @onclick:stopPropagation="true" />
                             </Template>
                         </RadzenDataGridColumn>
                     </Columns>
                 </RadzenDataGrid>
             }
-        </RadzenCard>
-    }
+        }
+    </RadzenCard>
 </div>
 
 @code {
@@ -162,7 +170,6 @@
     {
         await Task.Delay(500); // Simula la espera del servidor.
         Filtrar();
-        _masFiltros = F.Centro is not null || F.RevisionAntesDe is not null;
         _cargando = false;
     }
 
@@ -190,9 +197,6 @@
     {
         get
         {
-            if (!string.IsNullOrWhiteSpace(F.Texto)) yield return ($"Texto: {F.Texto}", () => F.Texto = null);
-            if (F.Estado is not null) yield return ($"Estado: {F.Estado}", () => F.Estado = null);
-            if (F.Tipo is not null) yield return ($"Tipo: {F.Tipo}", () => F.Tipo = null);
             if (F.Centro is not null) yield return ($"Centro: {F.Centro}", () => F.Centro = null);
             if (F.RevisionAntesDe is { } f) yield return ($"Revisión antes de: {f:dd/MM/yyyy}", () => F.RevisionAntesDe = null);
         }
